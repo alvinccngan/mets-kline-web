@@ -6,7 +6,7 @@
   <title>趨勢護盾 TrendShield｜美港股右側買賣訊號雷達</title>
   <meta name="description" content="涵蓋美股（標普500、納指100、道指30、費半、羅素2000）、港股（恒指、恒生科指、恒生綜合）及 ETF 資金流專區近 3,000 檔標的，提供 5-8 年互動 K 線、三維量化評分與 METS v15.1 主動趨勢護盾。" />
   <meta property="og:title" content="趨勢護盾 TrendShield｜美港股右側買賣訊號雷達" />
-  <meta property="og:description" content="捉住強勢股與ETF主升浪、主動避開熊市主跌浪｜近 3,000 檔美港股＋ETF 資金流＋八期財報診斷＋全市場情緒廣度監察（每日自動更新）" />
+  <meta property="og:description" content="捉住強勢股與ETF主升浪、主動避開熊市主跌浪｜近 3,000 檔美港股＋ETF 資金流＋八期財報診斷＋市場情緒廣度監察（每日自動更新）" />
   <meta property="og:type" content="website" />
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
@@ -118,7 +118,7 @@
     <header class="flex flex-col lg:flex-row lg:items-end justify-between gap-3 pb-3 border-b border-[var(--border)]">
       <div class="min-w-0">
         <div class="text-xs font-mono text-[var(--muted-foreground)]" id="hdr-meta">
-          正在載入美港股全市場 K 線與 METS v15.1 即時掃描資料...
+          正在載入美港股掃描範圍近 3,000 隻 K 線與 METS v15.1 即時掃描資料...
         </div>
         <h1 class="text-xl sm:text-2xl font-bold mt-0.5 tracking-tight">
           🛡️ 趨勢護盾 TrendShield <span class="text-sm sm:text-base font-medium text-[var(--muted-foreground)]">｜美港股右側買賣訊號雷達</span>
@@ -562,7 +562,7 @@
             <span>🏆</span><span>三、三維綜合評分與排名</span>
           </div>
           <p class="text-[var(--muted-foreground)]">
-            每日對全市場近 3,000 檔美港股與 ETF 從<strong>市場動能</strong>、<strong>資金流向</strong>及<strong>基本面與估值</strong>三大維度進行綜合評級（<span class="font-mono font-semibold">S / A / B / C / D</span>），配合股價與評分同步走勢圖，快速聚焦強勢龍頭。
+            每日對掃描範圍近 3,000 檔美港股與 ETF 從<strong>市場動能</strong>、<strong>資金流向</strong>及<strong>基本面與估值</strong>三大維度進行綜合評級（<span class="font-mono font-semibold">S / A / B / C / D</span>），配合股價與評分同步走勢圖，快速聚焦強勢龍頭。
           </p>
         </div>
 
@@ -582,8 +582,8 @@
     <section id="backtest-highlights" class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2.5 border-b border-[var(--border)]">
         <div>
-          <h2 class="text-base font-bold tracking-tight">🏆 METS v15.1 實證回測亮點（零重繪 · 扣雙邊 0.20% 滑點）</h2>
-          <p id="bt-meta" class="text-xs text-[var(--muted-foreground)] mt-0.5">正在載入最新 4 年 13 核心股與 5 年五大指數 605 檔實測數據...</p>
+          <h2 class="text-base font-bold tracking-tight">🏆 METS v15.1 實證回測亮點（8 年回報 +114% vs B&amp;H +281% · 零重繪 · 扣雙邊 0.20% 滑點）</h2>
+          <p id="bt-meta" class="text-xs text-[var(--muted-foreground)] mt-0.5">正在載入最新 8 年 627 隻大盤成份股實測數據...</p>
         </div>
         <span class="text-xs font-mono px-2.5 py-1 rounded-full bg-[var(--background)] border border-[var(--border)] text-[var(--muted-foreground)] shrink-0">
           次日開盤成交 · 零未來函數 · 自動重算
@@ -592,6 +592,12 @@
 
       <!-- 6 Backtest Highlight KPI Cards -->
       <div id="bt-kpis" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 text-xs"></div>
+
+      <!-- 回測口徑披露（2026-12-10 修正：等權組合數字＋單隻中位數＋生存偏差） -->
+      <div class="text-[11px] leading-relaxed text-[var(--muted-foreground)] bg-[var(--background)] border border-[var(--border)] rounded-lg px-3 py-2 space-y-1">
+        <p>⚠️ 「627 隻等權組合最大回撤 -14.2%」係等權組合數字：單隻股回撤中位數 -44.9%，約 27% 股票用 V15 回撤仲大過 Buy &amp; Hold；要持有晒成個組合兼每日再平衡先攞到呢個數。</p>
+        <p>股票池為今日成份股（有生存偏差）；掃描範圍 2,958 隻中，2,300+ 隻細盤股未經回測。</p>
+      </div>
 
       <!-- Equity Curve + Multi-Index 8Y Table -->
       <div class="grid grid-cols-1 xl:grid-cols-12 gap-4 items-stretch">
@@ -628,7 +634,7 @@
                   <th class="py-1.5 px-1.5 text-right">PF (扣前5)</th>
                   <th class="py-1.5 px-1.5 text-right">單筆期望</th>
                   <th class="py-1.5 px-1.5 text-right">組合最大回撤</th>
-                  <th class="py-1.5 pl-1.5 text-right">降回撤比例</th>
+                  <th class="py-1.5 pl-1.5 text-right">標的降回撤佔比</th>
                 </tr>
               </thead>
               <tbody id="bt-idx-tbody" class="divide-y divide-[var(--border)] font-mono tabular-nums"></tbody>
@@ -695,7 +701,7 @@
     <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
         <div>
-          <h2 id="scanner-title" class="text-sm font-semibold">🏆 全市場個股與 ETF 三維綜合評分排行榜 ＋ METS v15.1 即時掃描表</h2>
+          <h2 id="scanner-title" class="text-sm font-semibold">🏆 美港股個股與 ETF 三維綜合評分排行榜 ＋ METS v15.1 即時掃描表</h2>
           <p id="all-trig-sub" class="text-xs text-[var(--muted-foreground)] mt-0.5"></p>
         </div>
         <div class="flex flex-wrap items-center gap-2 text-xs">
@@ -913,7 +919,7 @@
         { k: "US",  lbl: `🇺🇸 美股 (${c.us || SUMMARY.stocks.filter(x => x.mkt === 'US').length})` },
         { k: "HK",  lbl: `🇭🇰 港股 (${c.hk || SUMMARY.stocks.filter(x => x.mkt === 'HK').length})` },
         { k: "ETF", lbl: `📦 ETF 專區·資金流 (${ic.ETF || c.etf || 22})` },
-        { k: "ALL", lbl: `🌐 全部市場 (${c.total})` },
+        { k: "ALL", lbl: `🌐 全部 (${c.total})` },
       ];
       const bar = document.getElementById("market-bar");
       bar.innerHTML = mkts.map(m => {
@@ -2537,12 +2543,12 @@
       const all8 = idxList.find(x => x.key === "ALL") || {};
 
       document.getElementById("bt-meta").textContent =
-        `全市場 ${all8.stocks || 627} 檔（五大指數股票＋22隻 ETF 專區）近 8 年實測 (${BACKTEST.period_8y || BACKTEST.period_5y}) · 重算時間 ${BACKTEST.generated_utc}`;
+        `627 隻大盤成份股（五大指數股票＋22隻 ETF 專區）近 8 年實測 (${BACKTEST.period_8y || BACKTEST.period_5y}) · 重算時間 ${BACKTEST.generated_utc}`;
 
       const kpis = [
-        { lbl: "🌐 全市場 8 年最大回撤", val: `${all8.port_v15_dd}%`, sub: `vs B&H ${all8.port_bh_dd}% (${all8.pct_lower_dd}% 標的降回撤)`, col: "--success" },
-        { lbl: "⚡ 全市場 Sharpe / Calmar", val: `${all8.port_v15_sharpe} / ${all8.port_v15_calmar}`, sub: `雙贏 B&H (${all8.port_bh_sharpe} / ${all8.port_bh_calmar})`, col: "--primary" },
-        { lbl: "📦 ETF 專區 22 隻 8 年風控", val: `DD ${etf.v15.max_dd}%`, sub: `vs B&H ${etf.bh.max_dd}% (${etf.etfs_lower_dd}/22 降回撤)`, col: "--success" },
+        { lbl: "🌐 627 隻等權組合 8 年最大回撤", val: `${all8.port_v15_dd}%`, sub: `vs B&H ${all8.port_bh_dd}% (${all8.pct_lower_dd}% 標的降回撤) · 單隻中位數 ${all8.med_v15_dd}%，約 27% 標的回撤大過 B&H`, col: "--success" },
+        { lbl: "⚡ 627 隻等權組合 Sharpe / Calmar", val: `${all8.port_v15_sharpe} / ${all8.port_v15_calmar}`, sub: `雙贏 B&H (${all8.port_bh_sharpe} / ${all8.port_bh_calmar}) · 8 年回報 +${all8.port_v15_ret}% vs B&H +${all8.port_bh_ret}%`, col: "--primary" },
+        { lbl: "📦 ETF 專區 22 隻 8 年風控", val: `DD ${etf.v15.max_dd}%`, sub: `vs B&H ${etf.bh.max_dd}% (${etf.etfs_lower_dd}/22 降回撤) · 組合減幅 ${etf.dd_reduction_pct}% · 單隻中位數減幅 25%`, col: "--success" },
         { lbl: "🏆 ETF 專區 Sharpe / PF", val: `${etf.v15.sharpe} · PF ${etf.trades.pf}`, sub: `贏 B&H (${etf.bh.sharpe}) · 勝率 ${etf.trades.wr}%`, col: "--chart-1" },
         { lbl: "⭐ 13 核心股 8 年表現", val: `+${c13.v15.total_ret}%`, sub: `Sharpe ${c13.v15.sharpe} > ${c13.bh.sharpe} · PF ${c13.trades.pf}`, col: "--primary" },
         { lbl: "💰 6,528 筆大樣本品質", val: `PF ${all8.pf} (${all8.pf_ex5})`, sub: `盈虧比 ${all8.rr}:1 · 單筆期望 +${all8.exp}%`, col: "--chart-2" },
@@ -2560,7 +2566,7 @@
 
       document.getElementById("bt-idx-tbody").innerHTML = idxList.map(x => `
         <tr class="hover:bg-[var(--card)] transition-colors ${x.key === 'ALL' || x.key === 'ETF' ? 'font-semibold bg-[var(--card)]/60' : ''}">
-          <td class="py-1.5 pr-2 font-sans whitespace-nowrap">${x.label} <span class="font-mono text-[var(--muted-foreground)]">(${x.stocks})</span></td>
+          <td class="py-1.5 pr-2 font-sans whitespace-nowrap">${(x.label || '').replace('全部市場', '627 隻大盤成份股')} <span class="font-mono text-[var(--muted-foreground)]">(${x.stocks})</span></td>
           <td class="py-1.5 px-1.5 text-right">${x.trades}</td>
           <td class="py-1.5 px-1.5 text-right">${x.wr.toFixed(1)}%</td>
           <td class="py-1.5 px-1.5 text-right font-semibold" style="color:var(--primary)">${x.rr.toFixed(2)}:1</td>
@@ -2575,7 +2581,7 @@
       const etfSumEl = document.getElementById("bt-etf-summary");
       if (etfSumEl && etf.v15) {
         etfSumEl.textContent =
-          `等權組合 8年 MaxDD ${etf.v15.max_dd}% (vs B&H ${etf.bh.max_dd}% · 少跌 ${etf.dd_reduction_pct}%) · Sharpe ${etf.v15.sharpe} > ${etf.bh.sharpe} · ${etf.etfs_lower_dd}/22 隻降回撤`;
+          `等權組合 8年 MaxDD ${etf.v15.max_dd}% (vs B&H ${etf.bh.max_dd}% · 少跌 ${etf.dd_reduction_pct}%) · 單隻中位數少跌 25% · Sharpe ${etf.v15.sharpe} > ${etf.bh.sharpe} · ${etf.etfs_lower_dd}/22 隻降回撤`;
       }
       const etfTbody = document.getElementById("bt-etf-tbody");
       if (etfTbody) {
