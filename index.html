@@ -61,7 +61,7 @@
     }
     .ds-th { cursor: pointer; user-select: none; white-space: nowrap; }
     .ds-th:hover { color: var(--foreground); }
-    /* 每日摘要分頁：本日焦點／每周焦點／原版（款式參考選股器分段掣，active 用 primary 實色） */
+    /* 每日摘要分頁：本日焦點／每周焦點／全景掃描（款式參考選股器分段掣，active 用 primary 實色） */
     .ds-tab { padding: 6px 14px; border-radius: 8px; font-size: 13px; font-weight: 700; color: var(--muted-foreground); background: transparent; border: 0; cursor: pointer; white-space: nowrap; font-family: inherit; }
     .ds-tab:hover { color: var(--foreground); }
     #daily-summary.ds-view-classic .ds-hide-classic { display: none !important; }
@@ -437,14 +437,14 @@
       <!-- 4 張數卡（meta.counts 動態值） -->
       <div id="ds-kpis" class="ds-hide-classic grid grid-cols-2 lg:grid-cols-4 gap-2.5"></div>
 
-      <!-- 分頁掣：本日焦點／每周焦點／原版 -->
+      <!-- 分頁掣：本日焦點／每周焦點／全景掃描 -->
       <div class="flex flex-wrap items-center gap-2">
         <div class="inline-flex rounded-lg border border-[var(--border)] bg-[var(--card)] p-0.5" role="tablist" aria-label="每日摘要視圖">
           <button type="button" class="ds-tab" data-ds-view="daily" role="tab" aria-selected="true">📅 本日焦點</button>
           <button type="button" class="ds-tab" data-ds-view="weekly" role="tab" aria-selected="false">🗓️ 每周焦點</button>
-          <button type="button" class="ds-tab" data-ds-view="classic" role="tab" aria-selected="false">🏛️ 原版</button>
+          <button type="button" class="ds-tab" data-ds-view="classic" role="tab" aria-selected="false">🏛️ 全景掃描</button>
         </div>
-        <span class="text-[11px] text-[var(--muted-foreground)]">本日焦點：今日要關注咩 · 每周焦點：四個大清單 · 原版：未加每日摘要之前嗰個樣</span>
+        <span class="text-[11px] text-[var(--muted-foreground)]">本日焦點：今日要關注咩 · 每周焦點：四個大清單 · 全景掃描：未加每日摘要之前嗰個樣</span>
       </div>
 
       <div id="ds-view-daily" class="space-y-3">
@@ -3452,7 +3452,7 @@
     }));
     document.querySelectorAll(".nav-radar-jump").forEach(a => a.addEventListener("click", () => {
       if (activePage !== "radar") setActivePage("radar", false);
-      // 我的組合／週五／週一清單喺「原版」視圖係隱藏咗（setDsView 會加 hidden），瀏覽器預設錨點跳轉搵唔到可見目標會冇反應。
+      // 我的組合／週五／週一清單喺「全景掃描」視圖係隱藏咗（setDsView 會加 hidden），瀏覽器預設錨點跳轉搵唔到可見目標會冇反應。
       // 先切返去「本日焦點」——呢兩個 section 喺本日／每周焦點都顯示——等預設跳轉嗰陣目標已經可見。
       const target = a.getAttribute("href");
       if ((target === "#my-portfolio" || target === "#weekly-lists") && DS_VIEW === "classic") setDsView("daily");
@@ -4379,7 +4379,7 @@
       });
     }
 
-    // 每日摘要分頁：本日焦點／每周焦點／原版（原版隱藏每日摘要新內容＋我的組合＋週五／週一清單）
+    // 每日摘要分頁：本日焦點／每周焦點／全景掃描（全景掃描隱藏每日摘要新內容＋我的組合＋週五／週一清單）
     let DS_VIEW = "daily";
     function setDsView(v) {
       DS_VIEW = v;
