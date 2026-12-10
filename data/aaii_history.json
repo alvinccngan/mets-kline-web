@@ -1,0 +1,541 @@
+{
+ "updated_utc": "2026-12-10 02:39 UTC",
+ "rows": [
+  {
+   "date": "2025-05-02",
+   "bull": 20.9,
+   "neut": 19.8,
+   "bear": 59.3,
+   "spread": -38.4,
+   "url": "https://insights.aaii.com/p/aaii-sentiment-survey-pessimism-returns"
+  },
+  {
+   "date": "2025-05-12",
+   "bull": 29.4,
+   "neut": 19.0,
+   "bear": 51.5,
+   "spread": -22.1,
+   "url": "https://insights.aaii.com/p/aaii-sentiment-survey-may-8-2025"
+  },
+  {
+   "date": "2025-05-16",
+   "bull": 35.9,
+   "neut": 19.7,
+   "bear": 44.4,
+   "spread": -8.5,
+   "url": "https://insights.aaii.com/p/aaii-sentiment-survey-may-15-pessimism"
+  },
+  {
+   "date": "2025-05-24",
+   "bull": 37.7,
+   "neut": 25.6,
+   "bear": 36.7,
+   "spread": 1.0,
+   "url": "https://insights.aaii.com/p/aaii-sentiment-survey-may-22-pessimism"
+  },
+  {
+   "date": "2025-05-31",
+   "bull": 32.9,
+   "neut": 25.2,
+   "bear": 41.9,
+   "spread": -9.0,
+   "url": "https://insights.aaii.com/p/aaii-sentiment-survey-may-29-pessimism"
+  },
+  {
+   "date": "2025-06-06",
+   "bull": 32.7,
+   "neut": 25.9,
+   "bear": 41.4,
+   "spread": -8.7,
+   "url": "https://insights.aaii.com/p/aaii-sentiment-survey-june-5-neutral"
+  },
+  {
+   "date": "2025-06-28",
+   "bull": 35.1,
+   "neut": 24.7,
+   "bear": 40.3,
+   "spread": -5.2,
+   "url": "https://insights.aaii.com/p/aaii-sentiment-survey-june-26-optimism"
+  },
+  {
+   "date": "2025-07-04",
+   "bull": 45.0,
+   "neut": 21.9,
+   "bear": 33.1,
+   "spread": 11.9,
+   "url": "https://insights.aaii.com/p/aaii-sentiment-survey-july-3-optimism"
+  },
+  {
+   "date": "2025-08-01",
+   "bull": 40.3,
+   "neut": 26.7,
+   "bear": 33.0,
+   "spread": 7.3,
+   "url": "https://insights.aaii.com/p/aaii-sentiment-survey-july-31-bullish"
+  },
+  {
+   "date": "2025-08-08",
+   "bull": 34.9,
+   "neut": 21.9,
+   "bear": 43.2,
+   "spread": -8.3,
+   "url": "https://insights.aaii.com/p/aaii-sentiment-survey-august-7-pessimism"
+  },
+  {
+   "date": "2025-08-15",
+   "bull": 29.9,
+   "neut": 24.0,
+   "bear": 46.2,
+   "spread": -16.3,
+   "url": "https://insights.aaii.com/p/aaii-sentiment-survey-optimism-slides"
+  },
+  {
+   "date": "2025-08-22",
+   "bull": 30.8,
+   "neut": 24.4,
+   "bear": 44.8,
+   "spread": -14.0,
+   "url": "https://insights.aaii.com/p/aaii-sentiment-survey-pessimism-hesitates"
+  },
+  {
+   "date": "2025-08-29",
+   "bull": 34.6,
+   "neut": 26.0,
+   "bear": 39.4,
+   "spread": -4.8,
+   "url": "https://insights.aaii.com/p/aaii-sentiment-survey-august-28-pessimism"
+  },
+  {
+   "date": "2025-09-19",
+   "bull": 41.7,
+   "neut": 16.0,
+   "bear": 42.4,
+   "spread": -0.7,
+   "url": "https://insights.aaii.com/p/september-18-2025-aaii-sentiment"
+  },
+  {
+   "date": "2025-09-26",
+   "bull": 41.7,
+   "neut": 19.1,
+   "bear": 39.2,
+   "spread": 2.5,
+   "url": "https://insights.aaii.com/p/september-25-2025-aaii-sentiment"
+  },
+  {
+   "date": "2025-11-17",
+   "bull": 31.6,
+   "neut": 19.2,
+   "bear": 49.1,
+   "spread": -17.5,
+   "url": "https://insights.aaii.com/p/november-14-2025-aaii-sentiment-survey"
+  },
+  {
+   "date": "2025-11-22",
+   "bull": 32.6,
+   "neut": 23.9,
+   "bear": 43.6,
+   "spread": -11.0,
+   "url": "https://insights.aaii.com/p/november-20-2025-aaii-sentiment-survey"
+  },
+  {
+   "date": "2025-12-05",
+   "bull": 44.3,
+   "neut": 24.9,
+   "bear": 30.8,
+   "spread": 13.5,
+   "url": "https://insights.aaii.com/p/december-4-2025-aaii-sentiment-survey"
+  },
+  {
+   "date": "2025-12-15",
+   "bull": 44.6,
+   "neut": 24.8,
+   "bear": 30.6,
+   "spread": 14.0,
+   "url": "https://insights.aaii.com/p/december-11-2025-aaii-sentiment-survey"
+  },
+  {
+   "date": "2025-12-20",
+   "bull": 44.1,
+   "neut": 22.7,
+   "bear": 33.2,
+   "spread": 10.9,
+   "url": "https://insights.aaii.com/p/december-18-2025-aaii-sentiment-survey"
+  },
+  {
+   "date": "2026-01-03",
+   "bull": 44.1,
+   "neut": 22.7,
+   "bear": 33.2,
+   "spread": 10.9,
+   "url": "https://insights.aaii.com/p/aaii-sentiment-survey-pessimism-ticks"
+  },
+  {
+   "date": "2026-01-09",
+   "bull": 42.5,
+   "neut": 27.5,
+   "bear": 30.0,
+   "spread": 12.5,
+   "url": "https://insights.aaii.com/p/aaii-sentiment-survey-neutral-sentiment"
+  },
+  {
+   "date": "2026-01-16",
+   "bull": 49.5,
+   "neut": 22.3,
+   "bear": 28.2,
+   "spread": 21.3,
+   "url": "https://insights.aaii.com/p/aaii-sentiment-survey-bullish-sentiment"
+  },
+  {
+   "date": "2026-01-23",
+   "bull": 43.2,
+   "neut": 24.1,
+   "bear": 32.7,
+   "spread": 10.5,
+   "url": "https://insights.aaii.com/p/aaii-sentiment-survey-optimism-retracts"
+  },
+  {
+   "date": "2026-01-31",
+   "bull": 44.4,
+   "neut": 24.8,
+   "bear": 30.8,
+   "spread": 13.6,
+   "url": "https://insights.aaii.com/p/aaii-sentiment-survey-pessimism-tumbles"
+  },
+  {
+   "date": "2026-02-07",
+   "bull": 39.7,
+   "neut": 31.3,
+   "bear": 29.0,
+   "spread": 10.7,
+   "url": "https://insights.aaii.com/p/aaii-sentiment-survey-neutral-sentiment-db6"
+  },
+  {
+   "date": "2026-02-14",
+   "bull": 38.5,
+   "neut": 23.3,
+   "bear": 38.1,
+   "spread": 0.4,
+   "url": "https://insights.aaii.com/p/aaii-sentiment-survey-pessimism-rebounds"
+  },
+  {
+   "date": "2026-02-21",
+   "bull": 34.5,
+   "neut": 28.5,
+   "bear": 36.9,
+   "spread": -2.4,
+   "url": "https://insights.aaii.com/p/aaii-sentiment-survey-neutral-sentiment-6ec"
+  },
+  {
+   "date": "2026-02-28",
+   "bull": 33.2,
+   "neut": 27.0,
+   "bear": 39.8,
+   "spread": -6.6,
+   "url": "https://insights.aaii.com/p/aaii-sentiment-survey-pessimism-rises"
+  },
+  {
+   "date": "2026-03-07",
+   "bull": 33.1,
+   "neut": 31.4,
+   "bear": 35.5,
+   "spread": -2.4,
+   "url": "https://insights.aaii.com/p/aaii-sentiment-survey-neutral-sentiment-e42"
+  },
+  {
+   "date": "2026-03-14",
+   "bull": 31.9,
+   "neut": 21.7,
+   "bear": 46.4,
+   "spread": -14.5,
+   "url": "https://insights.aaii.com/p/aaii-sentiment-survey-pessimism-spikes"
+  },
+  {
+   "date": "2026-03-21",
+   "bull": 30.4,
+   "neut": 17.6,
+   "bear": 52.0,
+   "spread": -21.6,
+   "url": "https://insights.aaii.com/p/aaii-sentiment-survey-pessimism-leaps"
+  },
+  {
+   "date": "2026-03-28",
+   "bull": 32.1,
+   "neut": 18.1,
+   "bear": 49.8,
+   "spread": -17.7,
+   "url": "https://insights.aaii.com/p/aaii-sentiment-survey-pessimism-pulls"
+  },
+  {
+   "date": "2026-04-04",
+   "bull": 33.6,
+   "neut": 15.0,
+   "bear": 51.4,
+   "spread": -17.8,
+   "url": "https://insights.aaii.com/p/aaii-sentiment-survey-neutral-sentiment-d0d"
+  },
+  {
+   "date": "2026-04-11",
+   "bull": 35.7,
+   "neut": 21.3,
+   "bear": 43.0,
+   "spread": -7.3,
+   "url": "https://insights.aaii.com/p/aaii-sentiment-survey-pessimism-retreats"
+  },
+  {
+   "date": "2026-04-18",
+   "bull": 31.7,
+   "neut": 25.5,
+   "bear": 42.8,
+   "spread": -11.1,
+   "url": "https://insights.aaii.com/p/aaii-sentiment-survey-neutral-sentiment-e9c"
+  },
+  {
+   "date": "2026-04-25",
+   "bull": 46.0,
+   "neut": 19.5,
+   "bear": 34.4,
+   "spread": 11.6,
+   "url": "https://insights.aaii.com/p/aaii-sentiment-survey-optimism-roars"
+  },
+  {
+   "date": "2026-05-02",
+   "bull": 38.1,
+   "neut": 22.2,
+   "bear": 39.7,
+   "spread": -1.6,
+   "url": "https://insights.aaii.com/p/aaii-sentiment-survey-optimism-recoils"
+  },
+  {
+   "date": "2026-05-09",
+   "bull": 38.3,
+   "neut": 28.7,
+   "bear": 33.3,
+   "spread": 5.0,
+   "url": "https://insights.aaii.com/p/aaii-sentiment-survey-pessimism-eases"
+  },
+  {
+   "date": "2026-05-16",
+   "bull": 39.3,
+   "neut": 24.1,
+   "bear": 36.6,
+   "spread": 2.7,
+   "url": "https://insights.aaii.com/p/aaii-sentiment-survey-neutral-sentiment-f7e"
+  },
+  {
+   "date": "2026-05-23",
+   "bull": 31.7,
+   "neut": 24.7,
+   "bear": 43.6,
+   "spread": -11.9,
+   "url": "https://insights.aaii.com/p/aaii-sentiment-survey-optimism-disappears"
+  },
+  {
+   "date": "2026-05-30",
+   "bull": 35.6,
+   "neut": 22.6,
+   "bear": 41.9,
+   "spread": -6.3,
+   "url": "https://insights.aaii.com/p/aaii-sentiment-survey-optimism-reappears"
+  },
+  {
+   "date": "2026-06-06",
+   "bull": 36.3,
+   "neut": 26.7,
+   "bear": 37.0,
+   "spread": -0.7,
+   "url": "https://insights.aaii.com/p/aaii-sentiment-survey-pessimism-steps"
+  },
+  {
+   "date": "2026-06-13",
+   "bull": 30.4,
+   "neut": 22.0,
+   "bear": 47.7,
+   "spread": -17.3,
+   "url": "https://insights.aaii.com/p/aaii-sentiment-survey-pessimism-surges"
+  },
+  {
+   "date": "2026-06-20",
+   "bull": 36.6,
+   "neut": 24.1,
+   "bear": 39.4,
+   "spread": -2.8,
+   "url": "https://insights.aaii.com/p/aaii-sentiment-survey-pessimism-draws"
+  },
+  {
+   "date": "2026-06-27",
+   "bull": 44.9,
+   "neut": 18.9,
+   "bear": 36.1,
+   "spread": 8.8,
+   "url": "https://insights.aaii.com/p/aaii-sentiment-survey-optimism-leaps"
+  },
+  {
+   "date": "2026-07-04",
+   "bull": 31.4,
+   "neut": 26.4,
+   "bear": 42.3,
+   "spread": -10.9,
+   "url": "https://insights.aaii.com/p/aaii-sentiment-survey-optimism-plummets"
+  },
+  {
+   "date": "2026-07-11",
+   "bull": 36.3,
+   "neut": 26.5,
+   "bear": 37.2,
+   "spread": -0.9,
+   "url": "https://insights.aaii.com/p/aaii-sentiment-survey-pessimism-drops"
+  },
+  {
+   "date": "2026-07-18",
+   "bull": 44.9,
+   "neut": 22.2,
+   "bear": 32.9,
+   "spread": 12.0,
+   "url": "https://insights.aaii.com/p/aaii-sentiment-survey-optimism-spikes"
+  },
+  {
+   "date": "2026-07-25",
+   "bull": 29.6,
+   "neut": 28.1,
+   "bear": 42.3,
+   "spread": -12.7,
+   "url": "https://insights.aaii.com/p/aaii-sentiment-survey-optimism-plunges"
+  },
+  {
+   "date": "2026-08-01",
+   "bull": 31.0,
+   "neut": 26.9,
+   "bear": 42.1,
+   "spread": -11.1,
+   "url": "https://insights.aaii.com/p/aaii-sentiment-survey-optimism-bounces"
+  },
+  {
+   "date": "2026-08-15",
+   "bull": 34.7,
+   "neut": 27.4,
+   "bear": 37.9,
+   "spread": -3.2,
+   "url": "https://insights.aaii.com/p/aaii-sentiment-survey-neutral-sentiment-685"
+  },
+  {
+   "date": "2026-08-22",
+   "bull": 35.5,
+   "neut": 24.6,
+   "bear": 39.9,
+   "spread": -4.4,
+   "url": "https://insights.aaii.com/p/aaii-sentiment-survey-neutral-sentiment-0be"
+  },
+  {
+   "date": "2026-08-29",
+   "bull": 32.9,
+   "neut": 22.6,
+   "bear": 44.4,
+   "spread": -11.5,
+   "url": "https://insights.aaii.com/p/aaii-sentiment-survey-pessimism-reaches"
+  },
+  {
+   "date": "2026-09-05",
+   "bull": 39.7,
+   "neut": 22.7,
+   "bear": 37.6,
+   "spread": 2.1,
+   "url": "https://insights.aaii.com/p/aaii-sentiment-survey-pessimism-sinks"
+  },
+  {
+   "date": "2026-09-12",
+   "bull": 38.0,
+   "neut": 22.7,
+   "bear": 39.3,
+   "spread": -1.3,
+   "url": "https://insights.aaii.com/p/aaii-sentiment-survey-optimism-and"
+  },
+  {
+   "date": "2026-09-19",
+   "bull": 28.8,
+   "neut": 17.9,
+   "bear": 53.3,
+   "spread": -24.5,
+   "url": "https://insights.aaii.com/p/aaii-sentiment-survey-pessimism-spikes-aa8"
+  },
+  {
+   "date": "2026-09-26",
+   "bull": 32.7,
+   "neut": 19.2,
+   "bear": 48.1,
+   "spread": -15.4,
+   "url": "https://insights.aaii.com/p/aaii-sentiment-survey-pessimism-pulls-cd1"
+  },
+  {
+   "date": "2026-10-03",
+   "bull": 34.6,
+   "neut": 18.9,
+   "bear": 46.5,
+   "spread": -11.9,
+   "url": "https://insights.aaii.com/p/aaii-sentiment-survey-optimism-peeks"
+  },
+  {
+   "date": "2026-10-10",
+   "bull": 40.3,
+   "neut": 20.8,
+   "bear": 39.0,
+   "spread": 1.3,
+   "url": "https://insights.aaii.com/p/aaii-sentiment-survey-pessimism-plummets"
+  },
+  {
+   "date": "2026-10-17",
+   "bull": 38.7,
+   "neut": 19.7,
+   "bear": 41.6,
+   "spread": -2.9,
+   "url": "https://insights.aaii.com/p/aaii-sentiment-survey-pessimism-rises-d9a"
+  },
+  {
+   "date": "2026-10-24",
+   "bull": 36.9,
+   "neut": 17.3,
+   "bear": 45.8,
+   "spread": -8.9,
+   "url": "https://insights.aaii.com/p/aaii-sentiment-survey-pessimism-pushes"
+  },
+  {
+   "date": "2026-10-31",
+   "bull": 37.8,
+   "neut": 20.7,
+   "bear": 41.4,
+   "spread": -3.6,
+   "url": "https://insights.aaii.com/p/aaii-sentiment-survey-pessimism-drops-b21"
+  },
+  {
+   "date": "2026-11-07",
+   "bull": 34.1,
+   "neut": 17.5,
+   "bear": 48.4,
+   "spread": -14.3,
+   "url": "https://insights.aaii.com/p/aaii-sentiment-survey-pessimism-revives"
+  },
+  {
+   "date": "2026-11-14",
+   "bull": 30.8,
+   "neut": 17.8,
+   "bear": 51.4,
+   "spread": -20.6,
+   "url": "https://insights.aaii.com/p/aaii-sentiment-survey-optimism-falters"
+  },
+  {
+   "date": "2026-11-21",
+   "bull": 33.3,
+   "neut": 24.4,
+   "bear": 42.2,
+   "spread": -8.9,
+   "url": "https://insights.aaii.com/p/aaii-sentiment-survey-pessimism-backtracks"
+  },
+  {
+   "date": "2026-12-05",
+   "bull": 42.7,
+   "neut": 22.6,
+   "bear": 34.7,
+   "spread": 8.0,
+   "url": "https://insights.aaii.com/p/aaii-sentiment-survey-pessimism-falters"
+  }
+ ]
+}
