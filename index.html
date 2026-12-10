@@ -3452,6 +3452,10 @@
     }));
     document.querySelectorAll(".nav-radar-jump").forEach(a => a.addEventListener("click", () => {
       if (activePage !== "radar") setActivePage("radar", false);
+      // 我的組合／週五／週一清單喺「原版」視圖係隱藏咗（setDsView 會加 hidden），瀏覽器預設錨點跳轉搵唔到可見目標會冇反應。
+      // 先切返去「本日焦點」——呢兩個 section 喺本日／每周焦點都顯示——等預設跳轉嗰陣目標已經可見。
+      const target = a.getAttribute("href");
+      if ((target === "#my-portfolio" || target === "#weekly-lists") && DS_VIEW === "classic") setDsView("daily");
     }));
 
     const MON_RANGE_DAYS = { "3M": 92, "6M": 184, "1Y": 366, "2Y": 732 };
