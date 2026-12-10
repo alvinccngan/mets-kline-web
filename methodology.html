@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>方法論｜趨勢護盾 TrendShield（METS v15.1）</title>
+  <meta name="description" content="METS v15.1 主動趨勢護盾方法論：買入與賣出規則、執行與滑點、三維評分、股票池、回測數字、偏差披露與實盤追蹤組合規則。數字經獨立核實。" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: #f8fafc;
+      --card: #ffffff;
+      --foreground: #0f172a;
+      --muted-foreground: #475569;
+      --border: #e2e8f0;
+      --primary: #2563eb;
+      --primary-foreground: #ffffff;
+      --secondary: #f1f5f9;
+      --success: #16a34a;
+      --error: #dc2626;
+      --warning: #d97706;
+      --chart-1: #0284c7;
+      --chart-2: #0891b2;
+      --chart-3: #ea580c;
+    }
+    html.dark {
+      --background: #0b1120;
+      --card: #111827;
+      --foreground: #f1f5f9;
+      --muted-foreground: #94a3b8;
+      --border: #1e293b;
+      --primary: #3b82f6;
+      --primary-foreground: #ffffff;
+      --secondary: #1e293b;
+      --success: #22c55e;
+      --error: #ef4444;
+      --warning: #f59e0b;
+      --chart-1: #0284c7;
+      --chart-2: #06b6d4;
+      --chart-3: #fb923c;
+    }
+    body {
+      background: var(--background);
+      color: var(--foreground);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", sans-serif;
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 99px; }
+    .num { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-variant-numeric: tabular-nums; }
+    @media (max-width: 640px) {
+      .m-table thead { display: none; }
+      .m-table, .m-table tbody, .m-table tr, .m-table td { display: block; width: 100%; }
+      .m-table tr { border: 1px solid var(--border); border-radius: 12px; margin-bottom: 8px; padding: 6px 10px; background: var(--background); }
+      .m-table td { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding: 2px 0; border: 0; text-align: right; }
+      .m-table td::before { content: attr(data-label); color: var(--muted-foreground); font-weight: 600; text-align: left; flex-shrink: 0; }
+      .m-table td.m-cell-name { display: block; text-align: left; }
+      .m-table td.m-cell-name::before { display: none; }
+    }
+  </style>
+</head>
+<body class="antialiased p-3 sm:p-5">
+  <div class="max-w-[960px] mx-auto space-y-4 min-w-0">
+
+    <!-- 頂部導航（同 index.html 互相連結） -->
+    <nav class="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-[var(--card)] border border-[var(--border)] px-3 py-2 shadow-2xs text-xs">
+      <div class="flex flex-wrap items-center gap-1.5">
+        <a href="index.html" class="px-3.5 py-1.5 rounded-lg border font-bold transition-colors hover:border-[var(--primary)]">🛡️ 趨勢護盾 TrendShield</a>
+        <a href="index.html" class="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] font-medium">📈 個股與 ETF 雷達</a>
+        <a href="index.html#daily-summary" class="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] font-medium">📅 每日更新摘要</a>
+        <a href="index.html#live-portfolio" class="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] font-medium">💼 實盤追蹤組合</a>
+        <span class="px-2.5 py-1 rounded-lg border border-[var(--primary)] bg-[var(--background)] font-bold" style="color:var(--primary)">📖 方法論</span>
+      </div>
+      <button id="btn-theme" class="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] font-medium cursor-pointer">🌙 深色</button>
+    </nav>
+
+    <!-- 標題 -->
+    <header class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 sm:p-5 space-y-2">
+      <h1 class="text-xl sm:text-2xl font-bold tracking-tight">📖 方法論 — METS v15.1 主動趨勢護盾</h1>
+      <p class="text-sm text-[var(--muted-foreground)] leading-relaxed">
+        右側順勢交易系統：週線結構確認趨勢、日線熔斷控制急跌、三維評分揀強勢股。
+        呢一頁將規則、執行、股票池、回測數字同埋所有已知偏差一次過攤開晒。
+      </p>
+      <p class="text-xs font-mono text-[var(--muted-foreground)]" id="method-meta">
+        回測期 2018-12-10 至 2026-12-09（8 年）· 數據截至 2026-12-09 收市 · 獨立核實完成 2026-12-10
+      </p>
+      <p class="text-xs leading-relaxed bg-[var(--background)] border border-[var(--border)] rounded-lg px-3 py-2">
+        ⚠️ <strong>一句話總結：</strong>呢個系統用「回報換回撤」——8 年組合回報只得 Buy &amp; Hold 約四成（+114% 對 +281%），
+        換嚟最大回撤減少約六成（−14.2% 對 −36.2%）。佢唔係一個「跑贏大市」嘅系統，係一個「跌得少啲」嘅系統。
+      </p>
+    </header>
+
+    <!-- 一、核心概念 -->
+    <section class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 sm:p-5 space-y-3">
+      <h2 class="text-base font-bold tracking-tight">一、核心概念</h2>
+      <ul class="text-sm leading-relaxed space-y-1.5 list-disc pl-5 text-[var(--muted-foreground)]">
+        <li><strong class="text-[var(--foreground)]">右側順勢交易：</strong>只在趨勢確認時進場參與主升浪，唔做左側盲目抄底；中期結構轉弱或出現極端波動時，自動切換至防禦空倉狀態。</li>
+        <li><strong class="text-[var(--foreground)]">週線結構 ＋ 日線熔斷：</strong>買賣方向由週線決定（慢、穩），急跌保護由日線熔斷負責（快、狠）。兩層分工，唔好撈亂。</li>
+        <li><strong class="text-[var(--foreground)]">零重繪：</strong>訊號一經週五收盤確認就唔會改，唔會事後搬龍門。</li>
+        <li><strong class="text-[var(--foreground)]">唔係短線系統：</strong>回測期內每隻股平均每年約 1.3 個訊號，持倉以星期至月計。Day trader 用唔著。</li>
+      </ul>
+    </section>
+
+    <!-- 二、買入規則 -->
+    <section class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 sm:p-5 space-y-3">
+      <h2 class="text-base font-bold tracking-tight">二、買入規則（三關齊晒先買）</h2>
+      <div class="overflow-x-auto">
+        <table class="m-table w-full text-sm text-left border-collapse">
+          <thead>
+            <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)] text-xs">
+              <th class="py-2 pr-2">關口</th>
+              <th class="py-2 px-2">條件</th>
+              <th class="py-2 pl-2">點解</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[var(--border)]">
+            <tr>
+              <td class="py-2 pr-2 font-semibold m-cell-name" data-label="關口">第 1 關：牛市門檻</td>
+              <td class="py-2 px-2" data-label="條件">收盤價企穩 200 日均線之上</td>
+              <td class="py-2 pl-2 text-[var(--muted-foreground)]" data-label="點解">低過 200MA 係熊市禁買區，幾強嘅訊號都唔買</td>
+            </tr>
+            <tr>
+              <td class="py-2 pr-2 font-semibold m-cell-name" data-label="關口">第 2 關：3 週頂突破</td>
+              <td class="py-2 px-2" data-label="條件">週五收盤高於過去 3 週最高週線收盤價</td>
+              <td class="py-2 pl-2 text-[var(--muted-foreground)]" data-label="點解">突破近期阻力先確認趨勢轉強，唔係日內假突破</td>
+            </tr>
+            <tr>
+              <td class="py-2 pr-2 font-semibold m-cell-name" data-label="關口">第 3 關：星期一開盤執行</td>
+              <td class="py-2 px-2" data-label="條件">下一個交易日（星期一）開盤價買入</td>
+              <td class="py-2 pl-2 text-[var(--muted-foreground)]" data-label="點解">星期五收盤先確認，星期一先有得執行，零前瞻</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="text-xs leading-relaxed text-[var(--muted-foreground)]">
+        💡 週中升穿 3 週頂只會亮黃燈「待確認」（V15_WAIT），要等週五收市守得住先至係真買入訊號。
+        唔好喺星期三、四見到升穿就衝入去。
+      </p>
+    </section>
+
+    <!-- 三、賣出規則 -->
+    <section class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 sm:p-5 space-y-3">
+      <h2 class="text-base font-bold tracking-tight">三、賣出規則（雙層防線）</h2>
+      <div class="overflow-x-auto">
+        <table class="m-table w-full text-sm text-left border-collapse">
+          <thead>
+            <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)] text-xs">
+              <th class="py-2 pr-2">防線</th>
+              <th class="py-2 px-2">觸發條件</th>
+              <th class="py-2 pl-2">執行</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[var(--border)]">
+            <tr>
+              <td class="py-2 pr-2 font-semibold m-cell-name" data-label="防線">第 1 層：16W 結構底</td>
+              <td class="py-2 px-2" data-label="觸發條件">週五收盤跌穿過去 16 週最低週線收盤價</td>
+              <td class="py-2 pl-2 text-[var(--muted-foreground)]" data-label="執行">次交易日（星期一）開盤離場</td>
+            </tr>
+            <tr>
+              <td class="py-2 pr-2 font-semibold m-cell-name" data-label="防線">第 2 層：日線熔斷</td>
+              <td class="py-2 px-2" data-label="觸發條件">任何交易日收盤跌穿「16W 底 − 1.0×ATR(14)」</td>
+              <td class="py-2 pl-2 text-[var(--muted-foreground)]" data-label="執行">下一交易日開盤即時離場，唔等週五</td>
+            </tr>
+            <tr>
+              <td class="py-2 pr-2 font-semibold m-cell-name" data-label="防線">派貨警號（唔係離場）</td>
+              <td class="py-2 px-2" data-label="觸發條件">收盤跌穿 20MA ＋ 成交量 ≥ 前 10 日均量 1.5 倍</td>
+              <td class="py-2 pl-2 text-[var(--muted-foreground)]" data-label="執行">建議減半倉，唔改變買賣規則</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="text-xs leading-relaxed text-[var(--muted-foreground)]">
+        ⚠️ 離場測試結論（2026-12-10）：試過加「連續兩日收低過 60MA」做額外離場層，結果回報腰斬、交易多 2.3 倍、Sharpe 由 1.07 跌到 0.93，
+        47% 離場係洗出（20 日內買返仲買貴咗）。所以維持現行 16W 底 ＋ 熔斷，唔加均線離場層。
+      </p>
+    </section>
+
+    <!-- 四、三維評分 -->
+    <section class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 sm:p-5 space-y-3">
+      <h2 class="text-base font-bold tracking-tight">四、三維綜合評分（滿分 100）</h2>
+      <p class="text-sm text-[var(--muted-foreground)]">評級：<span class="num font-semibold text-[var(--foreground)]">S ≥ 80 · A 70–79 · B 58–69 · C 45–57 · D &lt; 45</span></p>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-sm">
+        <div class="rounded-lg bg-[var(--background)] border border-[var(--border)] p-3.5 space-y-1.5">
+          <div class="font-semibold">⚡ 動能（40 分）</div>
+          <ul class="text-[var(--muted-foreground)] text-xs leading-relaxed list-disc pl-4 space-y-1">
+            <li>60 / 120 日相對大盤強弱（RS）各 10 分</li>
+            <li>均線多頭排列 7.5 分</li>
+            <li>60MA 偏離度健康區間 7.5 分</li>
+            <li>MACD（12, 26, 9）金叉 5 分</li>
+          </ul>
+        </div>
+        <div class="rounded-lg bg-[var(--background)] border border-[var(--border)] p-3.5 space-y-1.5">
+          <div class="font-semibold">💰 資金流（30 分）</div>
+          <ul class="text-[var(--muted-foreground)] text-xs leading-relaxed list-disc pl-4 space-y-1">
+            <li>近 10 日日均成交額 vs 近 1 年增幅 15 分</li>
+            <li>20 日 CMF（資金流量）8 分</li>
+            <li>近 10 日陽線成交金額佔比 7 分</li>
+          </ul>
+        </div>
+        <div class="rounded-lg bg-[var(--background)] border border-[var(--border)] p-3.5 space-y-1.5">
+          <div class="font-semibold">📊 基本面（30 分）</div>
+          <ul class="text-[var(--muted-foreground)] text-xs leading-relaxed list-disc pl-4 space-y-1">
+            <li>營收按年增長 5.5 分、淨利潤按年／轉盈 5.5 分</li>
+            <li>ROE 5.0 分、營收加減速 4.0 分、利潤率表現 4.0 分</li>
+            <li>估值 PE 2.5＋PB 1.75＋PS 1.75 分；PEG ≤ 1.2 有成長估值保護</li>
+          </ul>
+        </div>
+      </div>
+      <p class="text-xs leading-relaxed text-[var(--muted-foreground)]">
+        評分只係用嚟排名同篩選，唔係買賣建議。高分唔保證升，低分唔代表唔升得。
+      </p>
+    </section>
+
+    <!-- 五、執行與成本 -->
+    <section class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 sm:p-5 space-y-3">
+      <h2 class="text-base font-bold tracking-tight">五、執行與成本</h2>
+      <ul class="text-sm leading-relaxed space-y-1.5 list-disc pl-5 text-[var(--muted-foreground)]">
+        <li><strong class="text-[var(--foreground)]">成交價：</strong>一律下一個交易日開盤價（星期一開盤買入／離場），唔用收盤價，唔用盤中價。</li>
+        <li><strong class="text-[var(--foreground)]">滑點：</strong>每邊 0.10%（雙邊 0.20%）。回測同實盤組合用同一標準。</li>
+        <li><strong class="text-[var(--foreground)]">零重繪：</strong>訊號確認後唔會改；回測用同一套規則、同一批數據重跑，結果一致。</li>
+        <li><strong class="text-[var(--foreground)]">唔計：</strong>佣金、稅費、再平衡成本。現金部分零收益（保守假設：如果現金有 2% 年息，組合回報會由 +114% 升至約 +127%、Sharpe 由 1.07 升至 1.16）。</li>
+        <li><strong class="text-[var(--foreground)]">平均倉位：</strong>回測期內平均 67% 時間有倉（唔係長期滿倉）。</li>
+      </ul>
+    </section>
+
+    <!-- 六、股票池 -->
+    <section class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 sm:p-5 space-y-3">
+      <h2 class="text-base font-bold tracking-tight">六、股票池與覆蓋範圍（唔好撈亂兩個數）</h2>
+      <div class="overflow-x-auto">
+        <table class="m-table w-full text-sm text-left border-collapse">
+          <thead>
+            <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)] text-xs">
+              <th class="py-2 pr-2">範圍</th>
+              <th class="py-2 px-2 text-right">隻數</th>
+              <th class="py-2 pl-2">用嚟做乜</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[var(--border)] num">
+            <tr>
+              <td class="py-2 pr-2 font-semibold m-cell-name font-sans" data-label="範圍">每日掃描範圍</td>
+              <td class="py-2 px-2 text-right" data-label="隻數">2,924</td>
+              <td class="py-2 pl-2 font-sans text-[var(--muted-foreground)]" data-label="用嚟做乜">每日訊號、評分、每日更新摘要、實盤組合選股（截至 2026-12-09：美股 2,439、港股 485）</td>
+            </tr>
+            <tr>
+              <td class="py-2 pr-2 font-semibold m-cell-name font-sans" data-label="範圍">回測池</td>
+              <td class="py-2 px-2 text-right" data-label="隻數">627</td>
+              <td class="py-2 pl-2 font-sans text-[var(--muted-foreground)]" data-label="用嚟做乜">8 年回測數字嘅口徑：標普 500（497）＋納指 100（99）＋道指 30（30）＋費半 30（30）＋恒指 85（85）＋ ETF 22（22），有重疊所以唔係相加</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="text-xs leading-relaxed text-[var(--muted-foreground)]">
+        ⚠️ 「全市場」講大咗：掃描範圍入面 2,300+ 隻細盤股（主要係羅素 2000 成份股）完全冇回測過。
+        回測數字只代表嗰 627 隻大盤成份股，唔代表成個掃描範圍。
+      </p>
+    </section>
+
+    <!-- 七、回測數字 -->
+    <section class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 sm:p-5 space-y-3">
+      <h2 class="text-base font-bold tracking-tight">七、回測數字（經獨立核實）</h2>
+      <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+        回測期 2018-12-10 至 2026-12-09。獨立核實方法：由零重寫規則、用 yfinance 獨立攞價重跑，
+        數字幾乎逐格重現（五大指數組誤差 ≤ 0.02）。括號內係聲稱檔案數字，差異全部係數據時點造成
+        （聲稱檔案生成於 2026-12-09 開市前，美股數據截至 12-08；核實數據截至 12-09 收市）。
+      </p>
+      <div class="overflow-x-auto">
+        <table class="m-table w-full text-sm text-left border-collapse num">
+          <thead>
+            <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)] text-xs">
+              <th class="py-2 pr-2">組合</th>
+              <th class="py-2 px-2 text-right">隻數</th>
+              <th class="py-2 px-2 text-right">交易筆數</th>
+              <th class="py-2 px-2 text-right">勝率</th>
+              <th class="py-2 px-2 text-right">PF</th>
+              <th class="py-2 px-2 text-right">V15 回報</th>
+              <th class="py-2 px-2 text-right">B&amp;H 回報</th>
+              <th class="py-2 px-2 text-right">V15 最大回撤</th>
+              <th class="py-2 px-2 text-right">B&amp;H 最大回撤</th>
+              <th class="py-2 pl-2 text-right">Sharpe（V15 / B&amp;H）</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[var(--border)]">
+            <tr class="font-semibold">
+              <td class="py-2 pr-2 m-cell-name font-sans" data-label="組合">627 隻等權組合</td>
+              <td class="py-2 px-2 text-right" data-label="隻數">627</td>
+              <td class="py-2 px-2 text-right" data-label="交易筆數">6,528</td>
+              <td class="py-2 px-2 text-right" data-label="勝率">44.0%</td>
+              <td class="py-2 px-2 text-right" data-label="PF">2.74</td>
+              <td class="py-2 px-2 text-right" data-label="V15 回報">+114.3%</td>
+              <td class="py-2 px-2 text-right" data-label="B&amp;H 回報">+282.6%</td>
+              <td class="py-2 px-2 text-right" data-label="V15 最大回撤">−14.2%</td>
+              <td class="py-2 px-2 text-right" data-label="B&amp;H 最大回撤">−36.2%</td>
+              <td class="py-2 pl-2 text-right" data-label="Sharpe">1.07 / 1.00</td>
+            </tr>
+            <tr>
+              <td class="py-2 pr-2 m-cell-name font-sans" data-label="組合">標普 500</td>
+              <td class="py-2 px-2 text-right" data-label="隻數">497</td>
+              <td class="py-2 px-2 text-right" data-label="交易筆數">5,296</td>
+              <td class="py-2 px-2 text-right" data-label="勝率">45.2%</td>
+              <td class="py-2 px-2 text-right" data-label="PF">2.89</td>
+              <td class="py-2 px-2 text-right" data-label="V15 回報">+116.4%</td>
+              <td class="py-2 px-2 text-right" data-label="B&amp;H 回報">+286.9%</td>
+              <td class="py-2 px-2 text-right" data-label="V15 最大回撤">−14.7%</td>
+              <td class="py-2 px-2 text-right" data-label="B&amp;H 最大回撤">−38.4%</td>
+              <td class="py-2 pl-2 text-right" data-label="Sharpe">1.02 / 0.94</td>
+            </tr>
+            <tr>
+              <td class="py-2 pr-2 m-cell-name font-sans" data-label="組合">納斯達克 100</td>
+              <td class="py-2 px-2 text-right" data-label="隻數">99</td>
+              <td class="py-2 px-2 text-right" data-label="交易筆數">969</td>
+              <td class="py-2 px-2 text-right" data-label="勝率">50.2%</td>
+              <td class="py-2 px-2 text-right" data-label="PF">4.82</td>
+              <td class="py-2 px-2 text-right" data-label="V15 回報">+280.7%</td>
+              <td class="py-2 px-2 text-right" data-label="B&amp;H 回報">+620.8%</td>
+              <td class="py-2 px-2 text-right" data-label="V15 最大回撤">−22.7%</td>
+              <td class="py-2 px-2 text-right" data-label="B&amp;H 最大回撤">−30.7%</td>
+              <td class="py-2 pl-2 text-right" data-label="Sharpe">1.28 / 1.17</td>
+            </tr>
+            <tr>
+              <td class="py-2 pr-2 m-cell-name font-sans" data-label="組合">道瓊工業 30</td>
+              <td class="py-2 px-2 text-right" data-label="隻數">30</td>
+              <td class="py-2 px-2 text-right" data-label="交易筆數">326</td>
+              <td class="py-2 px-2 text-right" data-label="勝率">50.0%</td>
+              <td class="py-2 px-2 text-right" data-label="PF">3.09</td>
+              <td class="py-2 px-2 text-right" data-label="V15 回報">+117.7%</td>
+              <td class="py-2 px-2 text-right" data-label="B&amp;H 回報">+261.8%</td>
+              <td class="py-2 px-2 text-right" data-label="V15 最大回撤">−14.0%</td>
+              <td class="py-2 px-2 text-right" data-label="B&amp;H 最大回撤">−33.4%</td>
+              <td class="py-2 pl-2 text-right" data-label="Sharpe">1.04 / 0.95</td>
+            </tr>
+            <tr>
+              <td class="py-2 pr-2 m-cell-name font-sans" data-label="組合">費城半導體 30</td>
+              <td class="py-2 px-2 text-right" data-label="隻數">30</td>
+              <td class="py-2 px-2 text-right" data-label="交易筆數">269</td>
+              <td class="py-2 px-2 text-right" data-label="勝率">49.1%</td>
+              <td class="py-2 px-2 text-right" data-label="PF">4.83</td>
+              <td class="py-2 px-2 text-right" data-label="V15 回報">+472.5%</td>
+              <td class="py-2 px-2 text-right" data-label="B&amp;H 回報">+1113.9%</td>
+              <td class="py-2 px-2 text-right" data-label="V15 最大回撤">−36.9%</td>
+              <td class="py-2 px-2 text-right" data-label="B&amp;H 最大回撤">−44.6%</td>
+              <td class="py-2 pl-2 text-right" data-label="Sharpe">0.93 / 0.97</td>
+            </tr>
+            <tr>
+              <td class="py-2 pr-2 m-cell-name font-sans" data-label="組合">恒生指數</td>
+              <td class="py-2 px-2 text-right" data-label="隻數">85</td>
+              <td class="py-2 px-2 text-right" data-label="交易筆數">843</td>
+              <td class="py-2 px-2 text-right" data-label="勝率">32.0%</td>
+              <td class="py-2 px-2 text-right" data-label="PF">1.75</td>
+              <td class="py-2 px-2 text-right" data-label="V15 回報">+42.2%</td>
+              <td class="py-2 px-2 text-right" data-label="B&amp;H 回報">+116.3%</td>
+              <td class="py-2 px-2 text-right" data-label="V15 最大回撤">−26.6%</td>
+              <td class="py-2 px-2 text-right" data-label="B&amp;H 最大回撤">−37.7%</td>
+              <td class="py-2 pl-2 text-right" data-label="Sharpe">0.41 / 0.54</td>
+            </tr>
+            <tr>
+              <td class="py-2 pr-2 m-cell-name font-sans" data-label="組合">ETF 專區（22 隻）</td>
+              <td class="py-2 px-2 text-right" data-label="隻數">22</td>
+              <td class="py-2 px-2 text-right" data-label="交易筆數">203</td>
+              <td class="py-2 px-2 text-right" data-label="勝率">51.2%</td>
+              <td class="py-2 px-2 text-right" data-label="PF">3.58</td>
+              <td class="py-2 px-2 text-right" data-label="V15 回報">+101.3%</td>
+              <td class="py-2 px-2 text-right" data-label="B&amp;H 回報">+157.5%</td>
+              <td class="py-2 px-2 text-right" data-label="V15 最大回撤">−13.2%</td>
+              <td class="py-2 px-2 text-right" data-label="B&amp;H 最大回撤">−29.0%</td>
+              <td class="py-2 pl-2 text-right" data-label="Sharpe">0.94 / 0.77</td>
+            </tr>
+            <tr>
+              <td class="py-2 pr-2 m-cell-name font-sans" data-label="組合">13 核心股</td>
+              <td class="py-2 px-2 text-right" data-label="隻數">13</td>
+              <td class="py-2 px-2 text-right" data-label="交易筆數">115</td>
+              <td class="py-2 px-2 text-right" data-label="勝率">55.7%</td>
+              <td class="py-2 px-2 text-right" data-label="PF">8.84</td>
+              <td class="py-2 px-2 text-right" data-label="V15 回報">+515.0%</td>
+              <td class="py-2 px-2 text-right" data-label="B&amp;H 回報">+966.2%</td>
+              <td class="py-2 px-2 text-right" data-label="V15 最大回撤">−24.3%</td>
+              <td class="py-2 px-2 text-right" data-label="B&amp;H 最大回撤">−34.4%</td>
+              <td class="py-2 pl-2 text-right" data-label="Sharpe">1.44 / 1.30</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="text-xs leading-relaxed text-[var(--muted-foreground)] space-y-1.5">
+        <p>註：勝率、PF、回報以聲稱檔案數字為準；獨立核實用截至 2026-12-09 收市數據重跑：627 隻組合勝率 44.0%、PF 2.74、回報 +114.3%（B&amp;H +282.6%）、Sharpe 1.07 / 1.00；ETF 專區 PF 3.57；13 核心回報 +511.8%、PF 8.82。差異全部係數據時點造成，唔係規則差異。</p>
+        <p>註：費半組（Sharpe 0.93 對 0.97）同恒指組（0.41 對 0.54）跑輸 Buy &amp; Hold；78.5% 個股 Sharpe 差過 Buy &amp; Hold。Sharpe 優勢整體好薄（1.07 對 1.00）。</p>
+        <p>註：ETF 專區三個數要分開講——20/22 隻回撤低過 B&amp;H（即 90.9% 係「回撤低過 B&amp;H 嘅 ETF 比例」，唔係「回撤減少 90.9%」）；組合回撤減幅 54.5%；單隻 ETF 回撤減幅中位數 25%。</p>
+      </div>
+    </section>
+
+    <!-- 八、誠實披露 -->
+    <section class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 sm:p-5 space-y-3">
+      <h2 class="text-base font-bold tracking-tight">八、誠實披露：呢個系統有咩限制</h2>
+      <ul class="text-sm leading-relaxed space-y-2 list-disc pl-5 text-[var(--muted-foreground)]">
+        <li><strong class="text-[var(--foreground)]">−14.2% 係組合數字，唔係你會經歷嘅回撤。</strong>單隻股用 V15 嘅回撤中位數係 −44.9%（恒指組 −60.0%），172/627 隻（27.4%）用 V15 回撤仲大過 Buy &amp; Hold。−14.2% 要持有晒成 627 隻兼每日再平衡先攞到，現實中冇散戶會咁做。跟幾隻、十幾隻訊號，你經歷嘅回撤會接近 −45% 左右。</li>
+        <li><strong class="text-[var(--foreground)]">回報只得 Buy &amp; Hold 四成。</strong>用回報換回撤係設計原意，唔係意外。想跑贏大市嘅唔應該用呢個系統。</li>
+        <li><strong class="text-[var(--foreground)]">生存偏差。</strong>股票池係今日成份股：而家睇唔到嘅公司（除牌、被收購、跌出指數）唔喺回測入面。幅度未能用公開數據量化，但方向係令回測數字偏樂觀。</li>
+        <li><strong class="text-[var(--foreground)]">每日等權再平衡假設。</strong>組合數字假設每日再平衡到等權、零成本；現實中做唔到零成本，再平衡本身亦有成本。組合數字要理解為「訊號組合」而非可直接複製嘅投資組合。</li>
+        <li><strong class="text-[var(--foreground)]">未平倉交易計入統計。</strong>6,528 筆入面 371 筆（5.7%）係期末未平倉、按市價計嘅交易。只計已平倉：勝率 42.1%、PF 2.57。</li>
+        <li><strong class="text-[var(--foreground)]">回測期係牛市為主。</strong>2018–2026 年美股整體向上，持有期重疊；熊市樣本得 2020 年初同 2022 年兩段。</li>
+        <li><strong class="text-[var(--foreground)]">唔適合邊啲人：</strong>短線交易者（訊號太疏）、資金太細唔夠分散（建議最少 10–20 隻）、期望跑贏大市嘅人。唔保證回報。</li>
+      </ul>
+    </section>
+
+    <!-- 九、實盤追蹤組合 -->
+    <section class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 sm:p-5 space-y-3">
+      <h2 class="text-base font-bold tracking-tight">九、實盤追蹤組合 Top 5（由 2026-12-14 起）</h2>
+      <p class="text-sm leading-relaxed text-[var(--muted-foreground)]">
+        為咗令回測數字唔只係歷史，由 2026-12-14 起用真實每日數據、跟足 METS 訊號跑一個模擬組合，每日公布淨值對照 SPY。
+        詳情見網站 <a href="index.html#live-portfolio" class="font-semibold hover:underline" style="color:var(--primary)">實盤追蹤組合</a> 一欄。
+      </p>
+      <ul class="text-sm leading-relaxed space-y-1.5 list-disc pl-5 text-[var(--muted-foreground)]">
+        <li><strong class="text-[var(--foreground)]">選股：</strong>2026-12-11（星期五）收市後確認，score_total 最高頭 5 隻（限 V15_NEW_BUY / V15_HOLD），每隻 20% 等權。</li>
+        <li><strong class="text-[var(--foreground)]">入場：</strong>2026-12-14（星期一）開盤市價買入，唔係用原本 buy_d 嗰個價；NAV 由 100 起。</li>
+        <li><strong class="text-[var(--foreground)]">持有：</strong>揸到出 METS 賣出訊號先走（16W 底跌穿／日線熔斷）；離場後下一個星期一開盤補入當時評分最高、未持有、有買入訊號嘅股；每星期一開盤再平衡返 20% 一隻。</li>
+        <li><strong class="text-[var(--foreground)]">成本：</strong>每邊滑點 0.10%（雙邊 0.20%，同回測一致），唔計稅費，現金零息。</li>
+        <li><strong class="text-[var(--foreground)]">基準：</strong>SPY 價格回報（唔計股息），NAV 每日由收市價計。</li>
+        <li><strong class="text-[var(--foreground)]">披露：</strong>模擬組合，唔係真錢；股票池為今日成份股（有生存偏差）。</li>
+      </ul>
+    </section>
+
+    <!-- 十、數據與更新 -->
+    <section class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 sm:p-5 space-y-3">
+      <h2 class="text-base font-bold tracking-tight">十、數據與更新</h2>
+      <ul class="text-sm leading-relaxed space-y-1.5 list-disc pl-5 text-[var(--muted-foreground)]">
+        <li><strong class="text-[var(--foreground)]">價格：</strong>Yahoo Finance 日線（近 8 年 K 線）。評分用嘅基本面快照同估值快照每日更新。</li>
+        <li><strong class="text-[var(--foreground)]">更新：</strong>每日自動更新。最新 summary.json 生成於 2026-12-10 06:19 UTC（數據截至 2026-12-09 收市；基本面快照 06:09 UTC）。網站頁頂會顯示數據截至日期。</li>
+        <li><strong class="text-[var(--foreground)]">實盤組合 NAV：</strong>每日 06:30 HKT 由排程更新（數據落地後計）。</li>
+        <li><strong class="text-[var(--foreground)]">數據來源檔案：</strong><span class="num">data/summary.json</span>（每日訊號＋評分）、<span class="num">data/bench_closes.json</span>（SPY／恒指基準收市價）、<span class="num">data/backtest_highlights.json</span>（回測數字）、<span class="num">data/live_portfolio.json</span>（實盤組合）。</li>
+      </ul>
+    </section>
+
+    <!-- 免責聲明 -->
+    <section class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 sm:p-5 space-y-2">
+      <h2 class="text-base font-bold tracking-tight">免責聲明</h2>
+      <p class="text-xs leading-relaxed text-[var(--muted-foreground)]">
+        本頁及本網站所有內容僅供研究參考，不構成投資建議、要約或招攬。過往回測表現唔代表未來表現；
+        實盤追蹤組合係模擬組合，唔係真錢。投資涉及風險，入市前請自行判斷或諮詢持牌專業人士。
+        數據來源為 Yahoo Finance 等第三方，網站唔保證數據完全準確或及時。
+      </p>
+      <p class="text-xs text-[var(--muted-foreground)]">
+        <a href="index.html" class="font-semibold hover:underline" style="color:var(--primary)">← 返回雷達主頁</a>
+        · <a href="index.html#live-portfolio" class="font-semibold hover:underline" style="color:var(--primary)">實盤追蹤組合 Top 5</a>
+        · <a href="index.html#daily-summary" class="font-semibold hover:underline" style="color:var(--primary)">每日更新摘要</a>
+      </p>
+    </section>
+
+    <footer class="text-center text-xs text-[var(--muted-foreground)] pt-2 pb-4">
+      趨勢護盾 TrendShield（METS v15.1 主動趨勢引擎）· 方法論 v1（2026-12-10）· 僅供研究參考，不構成投資建議
+    </footer>
+  </div>
+
+  <script>
+    // Theme toggle（同 index.html 同一個 localStorage key）
+    (function () {
+      var btn = document.getElementById("btn-theme");
+      function applyTheme(dark) {
+        document.documentElement.classList.toggle("dark", dark);
+        btn.textContent = dark ? "☀️ 淺色" : "🌙 深色";
+        localStorage.setItem("mets_theme_v2", dark ? "dark" : "light");
+      }
+      btn.addEventListener("click", function () {
+        applyTheme(!document.documentElement.classList.contains("dark"));
+      });
+      applyTheme(localStorage.getItem("mets_theme_v2") === "dark");
+      // 顯示最新數據截至日期（攞唔到就留返靜態文字）
+      fetch("./data/summary.json?t=" + Date.now()).then(function (r) { return r.json(); }).then(function (d) {
+        var el = document.getElementById("method-meta");
+        if (d && d.meta && d.meta.market_date) {
+          el.textContent = "回測期 2018-12-10 至 2026-12-09（8 年）· 掃描範圍 " +
+            (d.meta.counts ? d.meta.counts.total : "—") + " 隻 · 數據截至 " +
+            d.meta.market_date + " 收市 · 獨立核實完成 2026-12-10";
+        }
+      }).catch(function () {});
+    })();
+  </script>
+</body>
+</html>
