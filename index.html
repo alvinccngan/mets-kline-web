@@ -49,6 +49,16 @@
     }
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 99px; }
+    /* 實盤追蹤組合：手機卡片版式（≤640px 表格變卡片） */
+    @media (max-width: 640px) {
+      .lp-table thead { display: none; }
+      .lp-table, .lp-table tbody, .lp-table tr, .lp-table td { display: block; width: 100%; }
+      .lp-table tr { border: 1px solid var(--border); border-radius: 12px; margin-bottom: 8px; padding: 6px 10px; background: var(--background); }
+      .lp-table td { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding: 2px 0; border: 0; text-align: right; }
+      .lp-table td::before { content: attr(data-label); color: var(--muted-foreground); font-weight: 600; text-align: left; flex-shrink: 0; }
+      .lp-table td.lp-cell-name { display: block; text-align: left; }
+      .lp-table td.lp-cell-name::before { display: none; }
+    }
   </style>
 </head>
 <body class="antialiased p-3 sm:p-5">
@@ -70,6 +80,8 @@
       <div class="flex flex-wrap items-center gap-1.5">
         <a href="#strategy-guide" class="nav-radar-jump px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] font-medium">📖 策略簡介</a>
         <a href="#backtest-highlights" class="nav-radar-jump px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] font-medium">🏆 回測亮點</a>
+        <a href="#live-portfolio" class="nav-radar-jump px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] font-medium">💼 實盤組合</a>
+        <a href="methodology.html" class="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] font-medium">📖 方法論</a>
         <button id="btn-theme" class="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] font-medium cursor-pointer">🌙 深色</button>
       </div>
     </nav>
@@ -521,6 +533,105 @@
       </main>
     </section>
 
+    <!-- ==================== 實盤追蹤組合 Top 5（等權 · 跟 METS 訊號 · 每日公布淨值對大市） ==================== -->
+    <!-- 合併注意：同 muse-daily-summary-20261210 合併後，呢個 section 應該喺 #daily-summary 之下、#strategy-guide 之上。 -->
+    <section id="live-portfolio" class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4 scroll-mt-3">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2.5 border-b border-[var(--border)]">
+        <div>
+          <h2 class="text-base font-bold tracking-tight">💼 實盤追蹤組合 Top 5 <span class="text-xs font-mono font-medium text-[var(--muted-foreground)]">等權 · 跟 METS 訊號 · 每日公布淨值對大市</span></h2>
+          <p id="lp-meta" class="text-xs text-[var(--muted-foreground)] mt-0.5">正在載入實盤組合數據...</p>
+        </div>
+        <span id="lp-status-pill" class="text-xs font-mono px-2.5 py-1 rounded-full bg-[var(--background)] border border-[var(--border)] text-[var(--muted-foreground)] shrink-0">載入中...</span>
+      </div>
+
+      <!-- 開始前：預覽 -->
+      <div id="lp-upcoming" class="space-y-3">
+        <div class="rounded-lg bg-[var(--background)] border border-[var(--border)] px-3.5 py-2.5 text-xs leading-relaxed">
+          <p class="font-semibold">⏳ 即將開始：2026-12-14（星期一）開盤</p>
+          <p class="text-[var(--muted-foreground)] mt-0.5">入選名單喺 2026-12-11（星期五）收市後確認：以當日 summary.json 計，score_total 最高頭 5 隻（限 V15_NEW_BUY / V15_HOLD），每隻 20% 等權，星期一開盤市價買入（唔係原本 buy_d 嗰個價），NAV 由 100 起。</p>
+        </div>
+        <div>
+          <h3 class="text-sm font-semibold mb-1.5">👀 預覽：今日頭 5 隻（唔係持倉）</h3>
+          <p id="lp-preview-note" class="text-[11px] text-[var(--muted-foreground)] mb-2"></p>
+          <div class="overflow-x-auto">
+            <table class="lp-table w-full text-xs text-left border-collapse min-w-[640px]">
+              <thead>
+                <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
+                  <th class="py-1.5 pr-2">#</th>
+                  <th class="py-1.5 px-2">代號 / 名稱</th>
+                  <th class="py-1.5 px-2 text-right">綜合評分</th>
+                  <th class="py-1.5 px-2 text-center">評級</th>
+                  <th class="py-1.5 px-2 text-center">狀態</th>
+                  <th class="py-1.5 px-2 text-right">收市價</th>
+                  <th class="py-1.5 pl-2 text-right">K 線</th>
+                </tr>
+              </thead>
+              <tbody id="lp-preview-tbody" class="divide-y divide-[var(--border)] font-mono tabular-nums"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- 開始後：持倉 + NAV -->
+      <div id="lp-live" class="space-y-4 hidden">
+        <div id="lp-kpis" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5 text-xs"></div>
+        <div class="rounded-lg bg-[var(--background)] border border-[var(--border)] p-3.5">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-xs font-semibold">📈 組合 NAV vs SPY（由 100 起）</h3>
+            <span id="lp-chart-hud" class="text-[11px] font-mono text-[var(--muted-foreground)]"></span>
+          </div>
+          <div class="relative w-full h-[225px] rounded-md overflow-hidden border border-[var(--border)] bg-[var(--card)] mt-2">
+            <canvas id="lpNavCanvas" class="w-full h-full block"></canvas>
+          </div>
+          <p id="lp-chart-note" class="text-[11px] text-[var(--muted-foreground)] mt-2"></p>
+        </div>
+        <div>
+          <h3 class="text-sm font-semibold mb-1.5">💼 現時持倉</h3>
+          <div class="overflow-x-auto">
+            <table class="lp-table w-full text-xs text-left border-collapse min-w-[760px]">
+              <thead>
+                <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
+                  <th class="py-1.5 pr-2">代號 / 名稱</th>
+                  <th class="py-1.5 px-2 text-right">評分</th>
+                  <th class="py-1.5 px-2">入場日</th>
+                  <th class="py-1.5 px-2 text-right">入場價</th>
+                  <th class="py-1.5 px-2 text-right">現價</th>
+                  <th class="py-1.5 px-2 text-right">未實現</th>
+                  <th class="py-1.5 px-2 text-right">權重</th>
+                  <th class="py-1.5 pl-2 text-right">K 線</th>
+                </tr>
+              </thead>
+              <tbody id="lp-holdings-tbody" class="divide-y divide-[var(--border)] font-mono tabular-nums"></tbody>
+            </table>
+          </div>
+        </div>
+        <div>
+          <h3 class="text-sm font-semibold mb-1.5">📋 交易紀錄（最近 10 筆）</h3>
+          <div class="overflow-x-auto max-h-[320px] overflow-y-auto">
+            <table class="lp-table w-full text-xs text-left border-collapse min-w-[640px]">
+              <thead class="sticky top-0 bg-[var(--card)]">
+                <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
+                  <th class="py-1.5 pr-2">日期</th>
+                  <th class="py-1.5 px-2">動作</th>
+                  <th class="py-1.5 px-2">代號</th>
+                  <th class="py-1.5 px-2 text-right">價</th>
+                  <th class="py-1.5 px-2 text-right">股數</th>
+                  <th class="py-1.5 pl-2">備註</th>
+                </tr>
+              </thead>
+              <tbody id="lp-trades-tbody" class="divide-y divide-[var(--border)] font-mono tabular-nums"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- 規則摘要 + 披露 -->
+      <div class="text-[11px] leading-relaxed text-[var(--muted-foreground)] bg-[var(--background)] border border-[var(--border)] rounded-lg px-3 py-2 space-y-1">
+        <p>📏 <strong>規則：</strong>揸到出 METS 賣出訊號先走（16W 底跌穿：星期五收市確認、星期一開盤走；日線熔斷：下一交易日開盤走）；離場後下一個星期一開盤補入當時評分最高、未持有、有買入訊號嘅股；每星期一開盤再平衡返 20% 一隻。滑點每邊 0.10%（雙邊 0.20%，同回測一致），唔計稅費，現金零息。基準 SPY（價格回報，唔計股息）。</p>
+        <p>⚠️ <strong>披露：</strong>模擬組合，唔係真錢，唔構成投資建議。股票池為今日成份股（有生存偏差）。詳情見 <a href="methodology.html" class="font-semibold hover:underline" style="color:var(--primary)">方法論</a>。</p>
+      </div>
+    </section>
+
     <!-- Concise High-Level Strategy Overview (Proprietary Logic Protected) -->
     <section id="strategy-guide" class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3.5">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2.5 border-b border-[var(--border)]">
@@ -747,7 +858,7 @@
     </div><!-- /#view-radar -->
 
     <footer class="text-center text-xs text-[var(--muted-foreground)] pt-2 pb-4">
-      趨勢護盾 TrendShield（METS v15.1 主動趨勢引擎）· 美港股雷達（SP500/NDX/DJI/SOX/羅素2000/恒指/恒科/恒綜）· ETF 資金流 · 市場監察（市寬/AD/VIX/CNN/AAII）· 每日自動更新（僅供研究參考，不構成投資建議）
+      趨勢護盾 TrendShield（METS v15.1 主動趨勢引擎）· 美港股雷達（SP500/NDX/DJI/SOX/羅素2000/恒指/恒科/恒綜）· ETF 資金流 · 市場監察（市寬/AD/VIX/CNN/AAII）· <a href="methodology.html" class="font-semibold hover:underline" style="color:var(--primary)">方法論</a> · 每日自動更新（僅供研究參考，不構成投資建議）
     </footer>
   </div>
 
@@ -775,6 +886,7 @@
   <script>
     // Supports BOTH external fetch (GitHub Pages) AND optional inline DATA injection
     let SUMMARY = null;
+    let LIVE_PORTFOLIO = null;
     let ETF_FLOWS = null;
     const CHART_CACHE = {};
     const PROFILE_CACHE = {};
@@ -4495,16 +4607,188 @@
     themeBtn.addEventListener("click", () => applyTheme(!document.documentElement.classList.contains("dark")));
     applyTheme(localStorage.getItem("mets_theme_v2") === "dark");
 
+    // ==================== 實盤追蹤組合 Top 5（data/live_portfolio.json） ====================
+    function lpEsc(s) {
+      return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+    }
+    function lpNum(v, dec = 2) {
+      if (v == null || isNaN(v)) return "—";
+      return Number(v).toLocaleString("en-US", { minimumFractionDigits: dec, maximumFractionDigits: dec });
+    }
+    function lpStockName(h) {
+      // 中文名只喺真係中文嗰陣顯示，否則用英文名＋代號（唔估中文名）
+      const zh = h.zh_name && /[\u4e00-\u9fff]/.test(h.zh_name) ? h.zh_name : null;
+      return zh || h.name || h.symbol;
+    }
+    function lpKlineLink(sym) {
+      return `<a href="?sym=${encodeURIComponent(sym)}" class="font-semibold hover:underline" style="color:var(--primary)">K 線 ↗</a>`;
+    }
+    function lpCatLabel(cat) {
+      return cat === "V15_NEW_BUY" ? "🚀 新買入" : cat === "V15_HOLD" ? "🟢 持有中" : cat === "V15_WAIT" ? "🟡 待確認" : cat === "V15_NEW_EXIT" ? "📤 已離場" : (cat || "—");
+    }
+    function renderLivePortfolio() {
+      const sec = document.getElementById("live-portfolio");
+      if (!sec) return;
+      const metaEl = document.getElementById("lp-meta");
+      const pillEl = document.getElementById("lp-status-pill");
+      const upEl = document.getElementById("lp-upcoming");
+      const liveEl = document.getElementById("lp-live");
+      if (!LIVE_PORTFOLIO) {
+        metaEl.textContent = "載入失敗：搵唔到 data/live_portfolio.json";
+        pillEl.textContent = "⚠️ 未載入";
+        return;
+      }
+      const pf = LIVE_PORTFOLIO;
+      const bySym = {};
+      (SUMMARY?.stocks || []).forEach(s => { bySym[s.symbol] = s; });
+
+      if (pf.status === "upcoming") {
+        pillEl.textContent = "⏳ 即將開始：2026-12-14";
+        upEl.classList.remove("hidden");
+        liveEl.classList.add("hidden");
+        metaEl.textContent = `入選名單 ${pf.selection_date} 收市後確認 · ${pf.inception_date} 星期一開盤執行 · 每邊滑點 0.10% · 基準 SPY`;
+        document.getElementById("lp-preview-note").textContent = pf.preview_note || "";
+        const tb = document.getElementById("lp-preview-tbody");
+        tb.innerHTML = (pf.preview_top5 || []).map((t, i) => `
+          <tr class="hover:bg-[var(--card)] transition-colors">
+            <td class="py-1.5 pr-2 text-[var(--muted-foreground)]" data-label="#">${i + 1}</td>
+            <td class="py-1.5 px-2 lp-cell-name" data-label="代號 / 名稱"><span class="font-bold font-mono">${lpEsc(t.symbol)}</span> <span class="font-sans">${lpEsc(lpStockName(t))}</span></td>
+            <td class="py-1.5 px-2 text-right font-bold" data-label="綜合評分">${lpNum(t.score_total, 1)}</td>
+            <td class="py-1.5 px-2 text-center" data-label="評級"><span class="font-bold px-1.5 py-0.5 rounded border" style="color:var(--success);border-color:var(--border)">${lpEsc(t.score_grade || "—")}</span></td>
+            <td class="py-1.5 px-2 text-center" data-label="狀態">${lpCatLabel(t.v15_cat)}</td>
+            <td class="py-1.5 px-2 text-right" data-label="收市價">${lpNum(t.close, 2)}</td>
+            <td class="py-1.5 pl-2 text-right" data-label="K 線">${lpKlineLink(t.symbol)}</td>
+          </tr>`).join("");
+        return;
+      }
+
+      // live 狀態
+      pillEl.textContent = `🟢 運作中（由 ${pf.inception_date} 起）`;
+      upEl.classList.add("hidden");
+      liveEl.classList.remove("hidden");
+      const hist = pf.nav_history || [];
+      const latest = hist[hist.length - 1];
+      const nav = latest ? latest.nav : pf.initial_nav;
+      const spyNav = latest ? latest.spy_nav : null;
+      const rel = (spyNav != null) ? (nav - spyNav) : null;
+      metaEl.textContent = `數據截至 ${pf.last_market_date} 收市 · NAV ${lpNum(nav, 2)} · SPY ${spyNav != null ? lpNum(spyNav, 2) : "—"} · 每日 06:30 HKT 更新`;
+      const kpis = [
+        { lbl: "💼 組合 NAV", val: lpNum(nav, 2), sub: `由 ${pf.initial_nav} 起`, col: "--primary" },
+        { lbl: "📊 SPY NAV", val: spyNav != null ? lpNum(spyNav, 2) : "—", sub: "基準（價格回報）", col: "--muted-foreground" },
+        { lbl: rel != null && rel >= 0 ? "✅ 相對 SPY" : "⚠️ 相對 SPY", val: rel != null ? (rel >= 0 ? "+" : "") + lpNum(rel, 2) : "—", sub: "百分點", col: rel != null && rel >= 0 ? "--success" : "--error" },
+        { lbl: "🎯 持倉", val: `${pf.holdings.length} / 5 隻`, sub: `現金 ${lpNum(pf.cash, 2)}`, col: "--chart-1" },
+        { lbl: "📅 開始日", val: pf.inception_date, sub: "星期一開盤", col: "--muted-foreground" },
+      ];
+      document.getElementById("lp-kpis").innerHTML = kpis.map(k => `
+        <div class="rounded-lg bg-[var(--background)] border border-[var(--border)] px-3 py-2.5">
+          <div class="text-[var(--muted-foreground)]">${k.lbl}</div>
+          <div class="font-mono font-bold text-base mt-0.5" style="color:var(${k.col})">${k.val}</div>
+          <div class="text-[10px] text-[var(--muted-foreground)] font-mono">${k.sub}</div>
+        </div>`).join("");
+
+      // 持倉表（現價＋未實現用 SUMMARY 收市價計）
+      const htb = document.getElementById("lp-holdings-tbody");
+      if (!pf.holdings.length) {
+        htb.innerHTML = `<tr><td colspan="8" class="py-3 text-center text-[var(--muted-foreground)]">暫時冇持倉（等緊補入）</td></tr>`;
+      } else {
+        htb.innerHTML = pf.holdings.map(h => {
+          const cur = bySym[h.symbol]?.close;
+          const unreal = (cur != null) ? (cur / h.entry_px - 1) * 100 : null;
+          const curVal = (cur != null) ? h.shares * cur : null;
+          const totVal = pf.holdings.reduce((a, x) => a + (bySym[x.symbol]?.close != null ? x.shares * bySym[x.symbol].close : 0), 0) + (pf.cash || 0);
+          const w = (curVal != null && totVal) ? curVal / totVal * 100 : null;
+          return `<tr class="hover:bg-[var(--card)] transition-colors">
+            <td class="py-1.5 pr-2 lp-cell-name" data-label="代號 / 名稱"><span class="font-bold font-mono">${lpEsc(h.symbol)}</span> <span class="font-sans">${lpEsc(lpStockName(h))}</span></td>
+            <td class="py-1.5 px-2 text-right" data-label="評分">${lpNum(h.score_total, 1)}</td>
+            <td class="py-1.5 px-2" data-label="入場日">${lpEsc(h.entry_date)}</td>
+            <td class="py-1.5 px-2 text-right" data-label="入場價">${lpNum(h.entry_px, 2)}</td>
+            <td class="py-1.5 px-2 text-right" data-label="現價">${lpNum(cur, 2)}</td>
+            <td class="py-1.5 px-2 text-right font-bold" data-label="未實現" style="color:var(${unreal != null && unreal >= 0 ? "--success" : "--error"})">${unreal != null ? (unreal >= 0 ? "+" : "") + lpNum(unreal, 1) + "%" : "—"}</td>
+            <td class="py-1.5 px-2 text-right" data-label="權重">${w != null ? lpNum(w, 1) + "%" : "—"}</td>
+            <td class="py-1.5 pl-2 text-right" data-label="K 線">${lpKlineLink(h.symbol)}</td>
+          </tr>`;
+        }).join("");
+      }
+
+      // 交易紀錄（最近 10 筆，最新先）
+      const ttb = document.getElementById("lp-trades-tbody");
+      const trades = (pf.trade_log || []).slice(-10).reverse();
+      ttb.innerHTML = trades.length ? trades.map(t => `
+        <tr class="hover:bg-[var(--card)] transition-colors">
+          <td class="py-1.5 pr-2" data-label="日期">${lpEsc(t.date)}</td>
+          <td class="py-1.5 px-2 font-semibold" data-label="動作">${lpEsc(t.action)}</td>
+          <td class="py-1.5 px-2 font-bold" data-label="代號">${lpEsc(t.symbol)}</td>
+          <td class="py-1.5 px-2 text-right" data-label="價">${lpNum(t.px, 2)}</td>
+          <td class="py-1.5 px-2 text-right" data-label="股數">${t.shares != null ? lpNum(t.shares, 2) : "—"}</td>
+          <td class="py-1.5 pl-2 font-sans text-[var(--muted-foreground)]" data-label="備註">${lpEsc(t.note || "")}</td>
+        </tr>`).join("") : `<tr><td colspan="6" class="py-3 text-center text-[var(--muted-foreground)]">未有交易紀錄</td></tr>`;
+
+      document.getElementById("lp-chart-note").textContent =
+        hist.length >= 2 ? `共 ${hist.length} 個交易日 · 組合（藍）vs SPY（灰），由 100 起` : "NAV 走勢圖要累積兩個交易日數據先顯示。";
+      drawNavChart();
+    }
+
+    function drawNavChart() {
+      const canvas = document.getElementById("lpNavCanvas");
+      if (!canvas || !LIVE_PORTFOLIO) return;
+      const hist = LIVE_PORTFOLIO.nav_history || [];
+      const hud = document.getElementById("lp-chart-hud");
+      if (hist.length < 2) {
+        const ctx0 = canvas.getContext("2d");
+        ctx0.clearRect(0, 0, canvas.width, canvas.height);
+        if (hud) hud.textContent = "未開始";
+        return;
+      }
+      const dpr = window.devicePixelRatio || 1;
+      const W = canvas.clientWidth, H = canvas.clientHeight;
+      canvas.width = W * dpr; canvas.height = H * dpr;
+      const ctx = canvas.getContext("2d");
+      ctx.scale(dpr, dpr);
+      ctx.clearRect(0, 0, W, H);
+      const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+      const vals = hist.flatMap(p => [p.nav, p.spy_nav].filter(v => v != null));
+      let lo = Math.min(...vals), hi = Math.max(...vals);
+      if (hi - lo < 1) { hi += 0.5; lo -= 0.5; }
+      const padL = 44, padR = 8, padT = 8, padB = 20;
+      const X = i => padL + (W - padL - padR) * (hist.length === 1 ? 0.5 : i / (hist.length - 1));
+      const Y = v => padT + (H - padT - padB) * (1 - (v - lo) / (hi - lo));
+      // 100 基準線
+      ctx.strokeStyle = css("--border"); ctx.setLineDash([4, 4]); ctx.beginPath();
+      ctx.moveTo(padL, Y(100)); ctx.lineTo(W - padR, Y(100)); ctx.stroke(); ctx.setLineDash([]);
+      ctx.fillStyle = css("--muted-foreground"); ctx.font = "10px monospace";
+      ctx.fillText("100", 6, Y(100) + 3);
+      ctx.fillText(lpNum(hi, 1), 6, padT + 8);
+      ctx.fillText(lpNum(lo, 1), 6, H - padB + 8);
+      // SPY（灰）
+      ctx.strokeStyle = "#94a3b8"; ctx.lineWidth = 1.4; ctx.beginPath();
+      hist.forEach((p, i) => { if (p.spy_nav == null) return; i === 0 ? ctx.moveTo(X(i), Y(p.spy_nav)) : ctx.lineTo(X(i), Y(p.spy_nav)); });
+      ctx.stroke();
+      // 組合（藍）
+      ctx.strokeStyle = css("--primary"); ctx.lineWidth = 2; ctx.beginPath();
+      hist.forEach((p, i) => { i === 0 ? ctx.moveTo(X(i), Y(p.nav)) : ctx.lineTo(X(i), Y(p.nav)); });
+      ctx.stroke();
+      // 日期
+      ctx.fillStyle = css("--muted-foreground"); ctx.font = "10px monospace";
+      ctx.fillText(hist[0].date, padL, H - 6);
+      ctx.fillText(hist[hist.length - 1].date, W - padR - 62, H - 6);
+      if (hud) {
+        const last = hist[hist.length - 1];
+        hud.textContent = `組合 ${lpNum(last.nav, 2)} · SPY ${last.spy_nav != null ? lpNum(last.spy_nav, 2) : "—"}`;
+      }
+    }
+    window.addEventListener("resize", () => { if (LIVE_PORTFOLIO?.status === "live") drawNavChart(); });
+
     // Boot
     (async function boot() {
       try {
-        const [res, btRes, efRes, monRes, bcRes, macRes] = await Promise.all([
+        const [res, btRes, efRes, monRes, bcRes, macRes, lpRes] = await Promise.all([
           fetch(`./data/summary.json?t=${Date.now()}`),
           fetch(`./data/backtest_highlights.json?t=${Date.now()}`).catch(() => null),
           fetch(`./data/etf_flows.json?t=${Date.now()}`).catch(() => null),
           fetch(`./data/market_monitor.json?t=${Date.now()}`).catch(() => null),
           fetch(`./data/bench_closes.json?t=${Date.now()}`).catch(() => null),
           fetch(`./data/macro_monitor.json?t=${Date.now()}`).catch(() => null),
+          fetch(`./data/live_portfolio.json?t=${Date.now()}`).catch(() => null),
         ]);
         SUMMARY = await res.json();
         if (bcRes && bcRes.ok) {
@@ -4525,8 +4809,12 @@
           BACKTEST = await btRes.json();
           renderBacktestHighlights();
         }
+        if (lpRes && lpRes.ok) {
+          LIVE_PORTFOLIO = await lpRes.json();
+        }
         renderHeader();
         refreshUniverseViews();
+        renderLivePortfolio();
         const urlSym = new URLSearchParams(window.location.search).get("sym");
         const defSym = (urlSym && SUMMARY.stocks.some(s => s.symbol.toUpperCase() === urlSym.toUpperCase()))
           ? SUMMARY.stocks.find(s => s.symbol.toUpperCase() === urlSym.toUpperCase()).symbol
