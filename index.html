@@ -103,7 +103,7 @@
           <button id="btn-regime-3y" class="shrink-0 px-2 py-1 rounded-md border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] font-mono text-[11px] font-semibold cursor-pointer">▾ 收合風險圖</button>
         </div>
       </div>
-      <!-- US (SPY) & HK (2800.HK) Risk-On / Neutral / Risk-Off Shaded Charts (range 6M/1Y/3Y; 5Y needs more data) -->
+      <!-- US (SPY) & HK (2800.HK) Risk-On / Neutral / Risk-Off Shaded Charts (range 6M/1Y/3Y) -->
       <div id="regime-3y-wrap" class="grid grid-cols-1 lg:grid-cols-2 gap-3 pt-2.5 mt-2 border-t border-[var(--border)]">
         <div class="rounded-lg border border-[var(--border)] bg-[var(--background)] p-2.5 space-y-1.5">
           <div class="flex flex-wrap items-center justify-between gap-1.5">
@@ -116,9 +116,7 @@
               <button data-rng3y="6M" class="rng3y-btn px-2.5 py-1 rounded-md font-mono font-bold transition-colors cursor-pointer">6個月</button>
               <button data-rng3y="1Y" class="rng3y-btn px-2.5 py-1 rounded-md font-mono font-bold transition-colors cursor-pointer">1年</button>
               <button data-rng3y="3Y" class="rng3y-btn px-2.5 py-1 rounded-md font-mono font-bold transition-colors cursor-pointer">3年</button>
-              <button data-rng3y="5Y" disabled title="數據只去到 2023-11，需數據管線補回 2021-12 起嘅 regime 數據" class="rng3y-btn px-2.5 py-1 rounded-md font-mono font-bold opacity-40 cursor-not-allowed">5年</button>
             </div>
-            <span class="text-[10px] text-[var(--muted-foreground)]">5年數據未齊（只去到 2023-11），需數據管線補回 2021-12 起先啟用。</span>
           </div>
           <div id="reg3y-us-hud" class="font-mono text-[10.5px] tabular-nums text-[var(--muted-foreground)] truncate">載入近 3 年美股風險狀態...</div>
           <div class="relative w-full h-[148px] rounded overflow-hidden border border-[var(--border)] bg-[var(--card)]">
@@ -136,9 +134,7 @@
               <button data-rng3y="6M" class="rng3y-btn px-2.5 py-1 rounded-md font-mono font-bold transition-colors cursor-pointer">6個月</button>
               <button data-rng3y="1Y" class="rng3y-btn px-2.5 py-1 rounded-md font-mono font-bold transition-colors cursor-pointer">1年</button>
               <button data-rng3y="3Y" class="rng3y-btn px-2.5 py-1 rounded-md font-mono font-bold transition-colors cursor-pointer">3年</button>
-              <button data-rng3y="5Y" disabled title="數據只去到 2023-11，需數據管線補回 2021-12 起嘅 regime 數據" class="rng3y-btn px-2.5 py-1 rounded-md font-mono font-bold opacity-40 cursor-not-allowed">5年</button>
             </div>
-            <span class="text-[10px] text-[var(--muted-foreground)]">5年數據未齊（只去到 2023-11），需數據管線補回 2021-12 起先啟用。</span>
           </div>
           <div id="reg3y-hk-hud" class="font-mono text-[10.5px] tabular-nums text-[var(--muted-foreground)] truncate">載入近 3 年港股風險狀態...</div>
           <div class="relative w-full h-[148px] rounded overflow-hidden border border-[var(--border)] bg-[var(--card)]">
@@ -3974,7 +3970,6 @@
 
     let regime3yOpen = true;
     // 大市風險狀態圖：時間範圍（美股／港股獨立）。6M 約 126 點、1Y 約 252 點、3Y 全部。
-    // 5Y 做唔到：regime_3y series 只去到 2023-11（美股 760 點／港股 745 點），唔偽造。
     const reg3yRange = { us: "3Y", hk: "3Y" };
     const REG3Y_N = { "6M": 126, "1Y": 252, "3Y": Infinity };
     const REG3Y_LBL = { "6M": "6個月", "1Y": "1年", "3Y": "3年" };
@@ -4153,7 +4148,7 @@
       });
     }
 
-    // Regime 圖時間範圍掣（美股／港股獨立；5Y disabled，唔綁定）
+    // Regime 圖時間範圍掣（美股／港股獨立）
     document.querySelectorAll("[data-reg3y-range] .rng3y-btn").forEach(b => {
       if (b.disabled) return;
       b.addEventListener("click", () => {
