@@ -491,7 +491,7 @@
    "HSI",
    "HSCI"
   ],
-  "mcap_b": 279.25
+  "mcap_b": 279.82
  },
  {
   "symbol": "RTX",
@@ -1227,6 +1227,16 @@
   "mcap_b": 127.07
  },
  {
+  "symbol": "GLD",
+  "name": "SPDR 黃金信託 ETF",
+  "sector": "債券/黃金ETF",
+  "mkt": "US",
+  "indices": [
+   "ETF"
+  ],
+  "mcap_b": 125.91
+ },
+ {
   "symbol": "UBER",
   "name": "Uber",
   "sector": "Industrials",
@@ -1235,16 +1245,6 @@
    "SP500"
   ],
   "mcap_b": 125.72
- },
- {
-  "symbol": "GLD",
-  "name": "SPDR 黃金信託 ETF",
-  "sector": "債券/黃金ETF",
-  "mkt": "US",
-  "indices": [
-   "ETF"
-  ],
-  "mcap_b": 125.59
  },
  {
   "symbol": "MCK",
@@ -2245,16 +2245,6 @@
   "mcap_b": 71.23
  },
  {
-  "symbol": "0945.HK",
-  "name": "Manulife Financial Corporation",
-  "sector": "金融",
-  "mkt": "HK",
-  "indices": [
-   "HSCI"
-  ],
-  "mcap_b": 70.79
- },
- {
   "symbol": "CI",
   "name": "Cigna",
   "sector": "Health Care",
@@ -2273,6 +2263,16 @@
    "SP500"
   ],
   "mcap_b": 70.64
+ },
+ {
+  "symbol": "0945.HK",
+  "name": "Manulife Financial Corporation",
+  "sector": "金融",
+  "mkt": "HK",
+  "indices": [
+   "HSCI"
+  ],
+  "mcap_b": 70.55
  },
  {
   "symbol": "APO",
@@ -2710,6 +2710,16 @@
   "mcap_b": 55.24
  },
  {
+  "symbol": "2888.HK",
+  "name": "Standard Chartered PLC",
+  "sector": "金融",
+  "mkt": "HK",
+  "indices": [
+   "HSCI"
+  ],
+  "mcap_b": 54.76
+ },
+ {
   "symbol": "2475.HK",
   "name": "Luxshare Precision Industry Co., Ltd. Class H",
   "sector": "科技",
@@ -2718,16 +2728,6 @@
    "HSCI"
   ],
   "mcap_b": 54.67
- },
- {
-  "symbol": "2888.HK",
-  "name": "Standard Chartered PLC",
-  "sector": "金融",
-  "mkt": "HK",
-  "indices": [
-   "HSCI"
-  ],
-  "mcap_b": 54.65
  },
  {
   "symbol": "OXY",
@@ -4072,7 +4072,7 @@
   "indices": [
    "HSCI"
   ],
-  "mcap_b": 30.69
+  "mcap_b": 30.76
  },
  {
   "symbol": "3288.HK",
@@ -5778,7 +5778,7 @@
   "indices": [
    "HSCI"
   ],
-  "mcap_b": 17.54
+  "mcap_b": 17.53
  },
  {
   "symbol": "GPC",
@@ -5970,7 +5970,7 @@
   "indices": [
    "ETF"
   ],
-  "mcap_b": 16.77
+  "mcap_b": 16.78
  },
  {
   "symbol": "KIM",
@@ -9099,6 +9099,16 @@
   "mcap_b": 5.61
  },
  {
+  "symbol": "2985.HK",
+  "name": "Alibaba Health Information Technology Ltd.",
+  "sector": "科技",
+  "mkt": "HK",
+  "indices": [
+   "HSCI"
+  ],
+  "mcap_b": 5.61
+ },
+ {
   "symbol": "2799.HK",
   "name": "China CITIC Financial Asset Management Co., Ltd. Class H",
   "sector": "金融",
@@ -9397,7 +9407,7 @@
   "indices": [
    "HSCI"
   ],
-  "mcap_b": 5.33
+  "mcap_b": 5.34
  },
  {
   "symbol": "9903.HK",
@@ -11478,6 +11488,16 @@
   "mcap_b": 3.73
  },
  {
+  "symbol": "0486.HK",
+  "name": "United Company RUSAL international PJSC",
+  "sector": "原物料",
+  "mkt": "HK",
+  "indices": [
+   "HSCI"
+  ],
+  "mcap_b": 3.72
+ },
+ {
   "symbol": "HNI",
   "name": "HNI Corporation",
   "sector": "工業",
@@ -11516,16 +11536,6 @@
    "HSCI"
   ],
   "mcap_b": 3.7
- },
- {
-  "symbol": "0486.HK",
-  "name": "United Company RUSAL international PJSC",
-  "sector": "原物料",
-  "mkt": "HK",
-  "indices": [
-   "HSCI"
-  ],
-  "mcap_b": 3.69
  },
  {
   "symbol": "NATL",
