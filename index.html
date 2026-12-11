@@ -11,14 +11,14 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     :root {
-      --background: #f8fafc;
+      --background: #f8f7f4;
       --card: #ffffff;
-      --foreground: #0f172a;
-      --muted-foreground: #475569;
-      --border: #e2e8f0;
-      --primary: #2563eb;
+      --foreground: #141c2f;
+      --muted-foreground: #5c6475;
+      --border: #e5e2dc;
+      --primary: #9e8246;
       --primary-foreground: #ffffff;
-      --secondary: #f1f5f9;
+      --secondary: #f2efe9;
       --success: #16a34a;
       --error: #dc2626;
       --warning: #d97706;
@@ -76,55 +76,61 @@
       .lp-table td.lp-cell-name { display: block; text-align: left; }
       .lp-table td.lp-cell-name::before { display: none; }
     }
+  .page-nav-btn { position: relative; display: inline-flex; align-items: center; gap: 6px; padding: 11px 14px; border: 0; border-bottom: 3px solid transparent; background: transparent; color: var(--muted-foreground); font-size: 13px; font-weight: 600; white-space: nowrap; cursor: pointer; transition: color .15s, border-color .15s; }
+    .page-nav-btn:hover { color: var(--foreground); }
+    .page-nav-btn.is-active { color: var(--foreground); font-weight: 700; border-bottom-color: var(--primary); }
+    .page-nav-btn .tab-num { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; font-weight: 700; padding: 1px 6px; border-radius: 4px; background: var(--secondary); color: var(--muted-foreground); }
+    .page-nav-btn.is-active .tab-num { background: #141c2f; color: #ffffff; }
+    html.dark .page-nav-btn.is-active .tab-num { background: var(--primary); color: #ffffff; }
   </style>
 </head>
-<body class="antialiased p-3 sm:p-5">
-  <div class="max-w-[1480px] mx-auto space-y-4 min-w-0">
-
-    <!-- Top-Level Page Navigation Bar (Very Top of Page) -->
-    <nav class="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-[var(--card)] border border-[var(--border)] px-3 py-2 shadow-2xs text-xs">
-      <div class="flex flex-wrap items-center gap-1.5">
-        <button data-page="radar" class="page-nav-btn px-3.5 py-1.5 rounded-lg border font-bold transition-colors cursor-pointer">📈 個股與 ETF 雷達</button>
-        <button data-page="daily" class="page-nav-btn px-3.5 py-1.5 rounded-lg border font-bold transition-colors cursor-pointer">📅 每日關注重點</button>
-        <button data-page="monitor" class="page-nav-btn px-3.5 py-1.5 rounded-lg border font-bold transition-colors cursor-pointer flex items-center gap-1.5">
-          <span>🧭 市場監察</span>
-          <span id="nav-mon-pill" class="hidden md:inline-block font-mono text-[10px] font-semibold px-1.5 py-0.2 rounded bg-[var(--secondary)] text-[var(--muted-foreground)]">市寬 · VIX · 恐懼貪婪 · AAII</span>
-        </button>
-        <button data-page="macro" class="page-nav-btn px-3.5 py-1.5 rounded-lg border font-bold transition-colors cursor-pointer flex items-center gap-1.5">
-          <span>🌍 宏觀指標監察</span>
-          <span id="nav-macro-pill" class="hidden md:inline-block font-mono text-[10px] font-semibold px-1.5 py-0.2 rounded bg-[var(--secondary)] text-[var(--muted-foreground)]">美債 · SOFR · HY OAS · 匯率 · 央行</span>
-        </button>
+<body class="antialiased">
+<nav class="sticky top-0 z-40 shadow-sm">
+  <div class="bg-[#0f172a] text-white border-b border-white/10">
+    <div class="max-w-[1480px] mx-auto px-3 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5">
+        <span class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-[#a68a4d] text-white font-mono text-xs font-extrabold tracking-wider shrink-0">METS</span>
+        <div>
+          <div class="text-sm sm:text-base font-extrabold tracking-tight leading-tight">趨勢護盾 TrendShield</div>
+          <div class="text-[11px] text-slate-300 font-medium">美港股右側買賣訊號雷達 · METS v15.1 主動趨勢護盾</div>
+        </div>
       </div>
-      <div class="flex flex-wrap items-center gap-1.5">
-        <a href="#strategy-guide" class="nav-radar-jump px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] font-medium">📖 策略簡介</a>
-        <a href="#daily-summary" class="nav-radar-jump px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] font-medium">📅 每日關注重點</a>
-        <a href="#my-portfolio" class="nav-radar-jump px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] font-medium">⭐ 我的組合</a>
-        <a href="#weekly-lists" class="nav-radar-jump px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] font-medium">🗓️ 週五／週一清單</a>
-        <a href="#backtest-highlights" class="nav-radar-jump px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] font-medium">🏆 回測亮點</a>
-        <a href="#live-portfolio" class="nav-radar-jump px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] font-medium">💼 實盤組合</a>
-        <a href="methodology.html" class="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] font-medium">📖 方法論</a>
-        <button id="btn-theme" class="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] font-medium cursor-pointer">🌙 深色</button>
+      <div class="flex flex-wrap items-center gap-2">
+        <span id="hdr-meta" class="text-[11px] text-slate-300">正在載入即時掃描資料...</span>
+        <a href="methodology.html" class="px-2.5 py-1 rounded-lg bg-[#a68a4d] hover:bg-[#917740] text-white text-xs font-semibold transition-colors">📖 方法論</a>
+        <button id="btn-theme" type="button" class="px-2.5 py-1 rounded-lg border border-white/20 bg-white/10 hover:bg-white/20 text-white text-xs font-semibold cursor-pointer">🌙 深色</button>
       </div>
-    </nav>
+    </div>
+  </div>
+  <div class="bg-[#162036] text-slate-200 border-b border-white/10 text-xs">
+    <div class="max-w-[1480px] mx-auto px-3 sm:px-5 py-1.5 flex items-center gap-2 overflow-x-auto">
+      <span class="font-bold text-slate-300 shrink-0">🌡️ 大市風險：</span>
+      <span id="reg-us-badge" class="font-mono font-bold px-2 py-0.5 rounded-md border border-white/15 bg-white/10 shrink-0">載入美股狀態...</span>
+      <span id="reg-hk-badge" class="font-mono font-bold px-2 py-0.5 rounded-md border border-white/15 bg-white/10 shrink-0">載入港股狀態...</span>
+      <span id="reg-spy-ma-badge" class="px-2 py-0.5 rounded-full border border-white/15 text-[11px] font-bold shrink-0">SPY 均線：載入中</span>
+      <span id="nav-mon-pill" class="font-mono text-[11px] font-semibold px-2 py-0.5 rounded bg-white/10 text-slate-200 shrink-0">市寬 · VIX · 恐懼貪婪 · AAII</span>
+      <span id="nav-macro-pill" class="font-mono text-[11px] font-semibold px-2 py-0.5 rounded bg-white/10 text-slate-200 shrink-0">美債 · SOFR · HY OAS · 匯率 · 央行</span>
+      <button id="btn-regime-3y" type="button" class="ml-auto shrink-0 px-2.5 py-0.5 rounded-md border border-white/20 bg-white/10 hover:bg-white/20 text-white font-mono text-[11px] font-semibold cursor-pointer">▾ 收合風險圖</button>
+    </div>
+  </div>
+  <div class="bg-[var(--card)] border-b border-[var(--border)] overflow-x-auto">
+    <div id="page-nav" class="max-w-[1480px] mx-auto px-3 sm:px-5 flex items-center gap-1">
+      <button type="button" data-page="daily" class="page-nav-btn is-active"><span class="tab-num">01</span>每日關注重點</button>
+      <button type="button" data-page="radar" class="page-nav-btn"><span class="tab-num">02</span>個股與 ETF 雷達</button>
+      <button type="button" data-page="monitor" class="page-nav-btn"><span class="tab-num">03</span>市場監察</button>
+      <button type="button" data-page="macro" class="page-nav-btn"><span class="tab-num">04</span>宏觀指標監察</button>
+      <button type="button" data-page="strategy" class="page-nav-btn"><span class="tab-num">05</span>策略回測與實盤</button>
+    </div>
+  </div>
+</nav>
+<div class="max-w-[1480px] mx-auto px-3 sm:px-5 py-4 space-y-4 min-w-0">
 
     <!-- Top-of-Page Live Risk-On / Risk-Off Commentary Banner + 3-Year US/HK Regime Charts -->
     <section id="regime-banner" class="rounded-xl border border-[var(--border)] bg-[var(--card)] px-3.5 py-2.5 text-xs">
-      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-2">
-        <div class="flex flex-wrap items-center gap-1.5 shrink-0">
-          <span class="font-bold text-[var(--foreground)]">🌡️ 大市風險狀態：</span>
-          <span id="reg-us-badge" class="font-mono font-bold px-2 py-0.5 rounded-md border border-[var(--border)] bg-[var(--background)]">載入美股狀態...</span>
-          <span id="reg-hk-badge" class="font-mono font-bold px-2 py-0.5 rounded-md border border-[var(--border)] bg-[var(--background)]">載入港股狀態...</span>
-          <span id="reg-spy-ma-badge" class="px-2 py-0.5 rounded-full border text-[11px] font-bold">SPY 均線：載入中</span>
-        </div>
-        <div class="flex flex-wrap lg:flex-nowrap items-center justify-between lg:justify-end gap-2 min-w-0">
-          <div class="min-w-0 lg:text-right space-y-0.5">
-            <p id="reg-headline" class="text-[var(--foreground)] leading-snug lg:text-right font-medium">
-            正在綜合市寬、VIX、恐懼貪婪、高收益債利差與美債利率評估美港股 Risk-On / Risk-Off 狀態...
-          </p>
-       <p id="reg-spy-ma-detail" class="text-[11px] font-mono text-[var(--muted-foreground)]"></p></div>
-          <button id="btn-regime-3y" class="shrink-0 px-2 py-1 rounded-md border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] font-mono text-[11px] font-semibold cursor-pointer">▾ 收合風險圖</button>
-        </div>
-      </div>
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+      <p id="reg-headline" class="text-[var(--foreground)] leading-snug font-medium">正在綜合市寬、VIX、恐懼貪婪、高收益債利差與美債利率評估美港股 Risk-On / Risk-Off 狀態...</p>
+      <p id="reg-spy-ma-detail" class="text-[11px] font-mono text-[var(--muted-foreground)] shrink-0"></p>
+    </div>
       <!-- US (SPY) & HK (2800.HK) Risk-On / Neutral / Risk-Off Shaded Charts (range 6M/1Y/3Y) -->
       <div id="regime-3y-wrap" class="grid grid-cols-1 lg:grid-cols-2 gap-3 pt-2.5 mt-2 border-t border-[var(--border)]">
         <div class="rounded-lg border border-[var(--border)] bg-[var(--background)] p-2.5 space-y-1.5">
@@ -167,24 +173,14 @@
     </section>
 
     <!-- Header -->
-    <header class="flex flex-col lg:flex-row lg:items-end justify-between gap-3 pb-3 border-b border-[var(--border)]">
-      <div class="min-w-0">
-        <div class="text-xs font-mono text-[var(--muted-foreground)]" id="hdr-meta">
-          正在載入美港股掃描範圍近 3,000 隻 K 線與 METS v15.1 即時掃描資料...
-        </div>
-        <h1 class="text-xl sm:text-2xl font-bold mt-0.5 tracking-tight">
-          🛡️ 趨勢護盾 TrendShield <span class="text-sm sm:text-base font-medium text-[var(--muted-foreground)]">｜美港股右側買賣訊號雷達</span>
-        </h1>
-      </div>
-      <div class="flex flex-wrap items-center gap-2 text-xs">
-        <div id="hdr-engine-box" class="inline-flex rounded-lg border border-[var(--border)] bg-[var(--card)] p-0.5">
-          <button data-eng="v15" class="eng-btn px-2.5 py-1 rounded-md font-medium transition-colors">🛡️ METS v15.1 主動護盾</button>
-          <button data-eng="v14" class="eng-btn px-2.5 py-1 rounded-md font-medium transition-colors">🎯 V14 趨勢突破</button>
-          <button data-eng="res" class="eng-btn px-2.5 py-1 rounded-md font-medium transition-colors">⚡ 多指標共振</button>
-        </div>
-        <div id="hdr-badges" class="flex flex-wrap items-center gap-1.5 font-mono"></div>
-      </div>
-    </header>
+    <header class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[var(--border)] text-xs">
+  <div id="hdr-engine-box" class="inline-flex rounded-lg border border-[var(--border)] bg-[var(--card)] p-0.5">
+    <button data-eng="v15" class="eng-btn px-2.5 py-1 rounded-md font-medium transition-colors">🛡️ METS v15.1 主動護盾</button>
+    <button data-eng="v14" class="eng-btn px-2.5 py-1 rounded-md font-medium transition-colors">🎯 V14 趨勢突破</button>
+    <button data-eng="res" class="eng-btn px-2.5 py-1 rounded-md font-medium transition-colors">⚡ 多指標共振</button>
+  </div>
+  <div id="hdr-badges" class="flex flex-wrap items-center gap-1.5 font-mono"></div>
+</header>
 
     <!-- ==================== PAGE 3: 🌍 宏觀指標監察 (MACRO MONITOR) ==================== -->
     <section id="view-macro" class="hidden space-y-4">
@@ -1092,7 +1088,8 @@
     </section>
 
     </div><!-- /#view-radar -->
-
+  <div id="view-strategy" class="hidden space-y-4"></div>
+    
     <footer class="text-center text-xs text-[var(--muted-foreground)] pt-2 pb-4">
       趨勢護盾 TrendShield（METS v15.1 主動趨勢引擎）· 美港股雷達（SP500/NDX/DJI/SOX/羅素2000/恒指/恒科/恒綜）· ETF 資金流 · 市場監察（市寬/AD/VIX/CNN/AAII）· <a href="methodology.html" class="font-semibold hover:underline" style="color:var(--primary)">方法論</a> · 每日自動更新（僅供研究參考，不構成投資建議）
       <div class="mt-2"><button type="button" class="back-to-top px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] font-medium cursor-pointer text-[11px] text-[var(--muted-foreground)]">↑ 返回最頂</button></div>
@@ -3448,30 +3445,15 @@
     let monRange = "6M";        // "3M" | "6M" | "1Y" | "2Y"
     const monHover = { breadth: null, adline: null, adr: null, vix: null, cnn: null, aaii: null };
 
+   const _vStrat = document.getElementById("view-strategy"); if (_vStrat) ["strategy-guide", "backtest-highlights", "live-portfolio"].forEach(id => { const el = document.getElementById(id); if (el) _vStrat.appendChild(el); });
     function setActivePage(page, updateHash = true) {
-      activePage = page === "daily" ? "daily" : page === "monitor" ? "monitor" : page === "macro" ? "macro" : "radar";
-      const isMon = activePage === "monitor";
-      const isMac = activePage === "macro"; const isDaily = activePage === "daily"; const vDaily = document.getElementById("view-daily");
-      const vRad = document.getElementById("view-radar");
-      const vMon = document.getElementById("view-monitor");
-      const vMac = document.getElementById("view-macro");
-      const engBox = document.getElementById("hdr-engine-box");
-      if (vRad) vRad.classList.toggle("hidden", isMon || isMac || isDaily); if (vDaily) vDaily.classList.toggle("hidden", !isDaily);
-      if (vMon) vMon.classList.toggle("hidden", !isMon);
-      if (vMac) vMac.classList.toggle("hidden", !isMac);
-      if (engBox) engBox.classList.toggle("hidden", isMon || isMac || isDaily);
-
-      document.querySelectorAll(".page-nav-btn").forEach(btn => {
-        const on = btn.dataset.page === activePage;
-        btn.style.background = on ? "var(--primary)" : "var(--background)";
-        btn.style.color = on ? "var(--primary-foreground)" : "var(--foreground)";
-        btn.style.borderColor = on ? "var(--primary)" : "var(--border)";
+   activePage = page === "daily" ? "daily" : page === "monitor" ? "monitor" : page === "macro" ? "macro" : page === "strategy" ? "strategy" : "radar"; const isMon = activePage === "monitor", isMac = activePage === "macro", isDaily = activePage === "daily", isStrat = activePage === "strategy"; const vDaily = document.getElementById("view-daily"), vStrat = document.getElementById("view-strategy"), vRad = document.getElementById("view-radar"), vMon = document.getElementById("view-monitor"), vMac = document.getElementById("view-macro"), engBox = document.getElementById("hdr-engine-box"); if (vRad) vRad.classList.toggle("hidden", isMon || isMac || isDaily || isStrat); if (vDaily) vDaily.classList.toggle("hidden", !isDaily); if (vStrat) vStrat.classList.toggle("hidden", !isStrat); if (vMon) vMon.classList.toggle("hidden", !isMon); if (vMac) vMac.classList.toggle("hidden", !isMac); if (engBox) engBox.classList.toggle("hidden", isMon || isMac || isDaily || isStrat); document.querySelectorAll(".page-nav-btn").forEach(btn => { const on = btn.dataset.page === activePage; btn.classList.toggle("is-active", on);
       });
 
       if (updateHash) {
-        if (isMon) history.replaceState(null, "", "#market-monitor");
+        if (isMon) history.replaceState(null, "", "#market-monitor"); else if (isStrat) history.replaceState(null, "", "#strategy-backtest");
         else if (isMac) history.replaceState(null, "", "#macro-monitor"); else if (isDaily) history.replaceState(null, "", "#daily-focus");
-        else if (window.location.hash === "#daily-focus" || window.location.hash === "#market-monitor" || window.location.hash === "#macro-monitor") {
+        else if (window.location.hash === "#daily-focus" || window.location.hash === "#market-monitor" || window.location.hash === "#macro-monitor" || window.location.hash === "#strategy-backtest") {
           history.replaceState(null, "", window.location.pathname + window.location.search);
         }
       }
@@ -3482,7 +3464,7 @@
       } else if (isMac) {
         renderMacroMonitor();
         requestAnimationFrame(() => drawAllMacroCharts());
-      } else {
+      } else if (isStrat) { requestAnimationFrame(() => drawBacktestCurve()); } else {
         requestAnimationFrame(() => {
           drawKLine();
           drawBacktestCurve();
@@ -5674,7 +5656,7 @@
           ? SUMMARY.stocks.find(s => s.symbol.toUpperCase() === urlSym.toUpperCase()).symbol
           : (SUMMARY.stocks.some(s => s.symbol === "NVDA") ? "NVDA" : SUMMARY.stocks[0].symbol);
         await selectStock(defSym);
-        const initPage =(window.location.hash === "#daily-focus" || window.location.hash === "#daily-summary" || window.location.hash === "#weekly-lists") ? "daily" :  window.location.hash === "#market-monitor" ? "monitor" : window.location.hash === "#macro-monitor" ? "macro" : "radar";
+        const initPage = (["#strategy-backtest", "#backtest-highlights", "#live-portfolio", "#strategy-guide"].includes(window.location.hash)) ? "strategy" : window.location.hash === "#my-portfolio" ? "radar" : window.location.hash === "#market-monitor" ? "monitor" : window.location.hash === "#macro-monitor" ? "macro" : "daily";
         setActivePage(initPage, false);
       } catch (e) {
         document.getElementById("hdr-meta").textContent = "載入失敗：請透過網頁伺服器或 GitHub Pages 開啟 (./data/summary.json)";
