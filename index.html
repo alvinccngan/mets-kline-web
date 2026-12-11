@@ -447,7 +447,7 @@
         <span class="text-[11px] text-[var(--muted-foreground)]">本日焦點：今日要關注咩 · 每周焦點：四個大清單 · 全景掃描：未加每日摘要之前嗰個樣</span>
       </div>
 
-      <div id="ds-view-daily" class="space-y-3">
+      <div id="ds-view-daily" class="space-y-3"><div class="flex flex-wrap items-center justify-between gap-2"><span class="text-xs font-bold text-[var(--foreground)]">📅 本日焦點（預設收起）</span><button type="button" id="btn-ds-daily-toggle" class="px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] text-xs font-bold hover:opacity-80 cursor-pointer" aria-expanded="false">▸ 展開本日焦點清單</button></div><div id="ds-daily-body" class="space-y-3 hidden">
       <p class="text-[11px] text-[var(--muted-foreground)]">撳表頭可排序 · 撳代號睇 K 線 · 中文名取自選股器對照表，無中文名顯示英文名</p>
 
       <!-- 今日更新 -->
@@ -477,10 +477,10 @@
         <p class="text-[11px] text-[var(--muted-foreground)]">每日由 summary.json 即時計出，綜合評分（score_total）最高頭 10 隻，限系統話買／持有（V15_NEW_BUY / V15_HOLD）。呢個係每日重排嘅榜單，唔係持倉建議。</p>
         <div id="ds-top10"></div>
       </div>
-
+      </div>
       </div>
 
-      <div id="ds-view-weekly" class="space-y-3 hidden">
+      <div id="ds-view-weekly" class="space-y-3 hidden"><div class="flex flex-wrap items-center justify-between gap-2"><span class="text-xs font-bold text-[var(--foreground)]">🗓️ 每周焦點（預設收起）</span><button type="button" id="btn-ds-weekly-toggle" class="px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] text-xs font-bold hover:opacity-80 cursor-pointer" aria-expanded="false">▸ 展開每周焦點清單</button></div><div id="ds-weekly-body" class="space-y-3 hidden">
       <!-- 要關注邊隻 -->
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
         <div class="rounded-lg border border-[var(--border)] bg-[var(--background)] p-3 space-y-2">
@@ -516,7 +516,7 @@
           <div id="ds-buys"></div>
         </div>
       </div>
-
+      </div>
       </div>
       <p class="ds-hide-classic text-[11px] leading-relaxed text-[var(--muted-foreground)]">💡 計法：狀態以 summary.json v15_cat 為準（V15_NEW_BUY / V15_WAIT / V15_NEW_EXIT / V15_HOLD / V15_BEAR），唔係重新定義。買入於週一開盤執行，平日「今日新買入」為 0 屬正常；待週五確認須等週五收市守得住 3 週頂先買入。回測口徑為 627 隻大盤成份股等權組合，掃描範圍為近 3,000 隻。</p>
       <div class="ds-hide-classic flex justify-end pt-1"><button type="button" class="back-to-top px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] font-medium cursor-pointer text-[11px] text-[var(--muted-foreground)]">↑ 返回最頂</button></div>
@@ -4433,7 +4433,7 @@
       });
     }
     document.querySelectorAll("[data-ds-view]").forEach(b => b.addEventListener("click", () => setDsView(b.dataset.dsView)));
-    setDsView("daily");
+    setDsView("daily"); let dsDailyOpen = false; const dsDailyBtn = document.getElementById("btn-ds-daily-toggle"); if (dsDailyBtn) dsDailyBtn.addEventListener("click", () => { dsDailyOpen = !dsDailyOpen; const body = document.getElementById("ds-daily-body"); if (body) body.classList.toggle("hidden", !dsDailyOpen); dsDailyBtn.setAttribute("aria-expanded", dsDailyOpen ? "true" : "false"); dsDailyBtn.textContent = dsDailyOpen ? "▾ 收起本日焦點清單" : "▸ 展開本日焦點清單"; }); let dsWeeklyOpen = false; const dsWeeklyBtn = document.getElementById("btn-ds-weekly-toggle"); if (dsWeeklyBtn) dsWeeklyBtn.addEventListener("click", () => { dsWeeklyOpen = !dsWeeklyOpen; const body = document.getElementById("ds-weekly-body"); if (body) body.classList.toggle("hidden", !dsWeeklyOpen); dsWeeklyBtn.setAttribute("aria-expanded", dsWeeklyOpen ? "true" : "false"); dsWeeklyBtn.textContent = dsWeeklyOpen ? "▾ 收起每周焦點清單" : "▸ 展開每周焦點清單"; });
 
     // 返回最頂：每個 section 尾嘅掣（event delegation，唔使逐個綁）
     document.addEventListener("click", (e) => {
@@ -4973,7 +4973,7 @@
       const disp = zh || s.name || s.symbol;
       const mkt = s.mkt === "HK" ? "港股" : "美股";
       const subEn = zh && s.name ? `${s.name} · ${mkt}` : mkt;
-      return `<td class="py-2 pr-2 ds-cell-name" data-label="標的"><div class="font-bold font-sans text-[var(--foreground)]">${escHtml(disp)}</div><div class="text-[11px] text-[var(--muted-foreground)]"><button data-sym="${escHtml(s.symbol)}" class="ds-jump font-mono font-bold hover:underline" style="color:var(--primary)">${escHtml(s.symbol)}</button> · ${escHtml(subEn)}</div></td>`;
+      return `<td class="py-2 pr-2 ds-cell-name" data-label="標的"><button type="button" data-sym="${escHtml(s.symbol)}" class="ds-jump text-left font-bold font-sans text-[var(--foreground)] hover:underline cursor-pointer">${escHtml(disp)}</button><div class="text-[11px] text-[var(--muted-foreground)]"><button data-sym="${escHtml(s.symbol)}" class="ds-jump font-mono font-bold hover:underline" style="color:var(--primary)">${escHtml(s.symbol)}</button> · ${escHtml(subEn)}</div></td>`;
     }
     function dsWhyPill(why) {
       if (!why) return "--";
@@ -4999,7 +4999,7 @@
         return `<th class="py-2 px-2 ds-th ${c.num ? "text-right" : ""}" data-ds-table="${id}" data-ds-key="${c.key}">${c.label}${arrow}</th>`;
       }).join("");
       const body = sorted.length
-        ? sorted.map(s => `<tr class="border-b border-[var(--border)]">${cols.map(c => c.fmt(s)).join("")}</tr>`).join("")
+        ? sorted.map(s => `<tr data-sym="${escHtml(s.symbol)}" class="ds-row border-b border-[var(--border)] hover:bg-[var(--card)] cursor-pointer">${cols.map(c => c.fmt(s)).join("")}</tr>`).join("")
         : `<tr><td colspan="${cols.length}" class="py-6 text-center font-sans text-[var(--muted-foreground)]">${emptyText}</td></tr>`;
       return `<div class="overflow-x-auto"><table class="ds-table w-full text-xs text-left border-collapse"><thead><tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">${head}</tr></thead><tbody class="divide-y divide-[var(--border)] font-mono tabular-nums">${body}</tbody></table></div>`;
     }
@@ -5013,7 +5013,7 @@
         if (st.key === k) st.dir = -st.dir; else { st.key = k; st.dir = -1; }
         dsRenderTable(id, rows, cols, defKey, defDir, emptyText);
       }));
-      el.querySelectorAll(".ds-jump").forEach(b => b.addEventListener("click", () => {
+      el.querySelectorAll(".ds-jump, tr.ds-row").forEach(b => b.addEventListener("click", (e) => { if (b.tagName === "TR" && e.target.closest(".ds-jump")) return;
         selectStock(b.dataset.sym);
         window.scrollTo({ top: 0, behavior: "smooth" });
       }));
