@@ -3471,7 +3471,7 @@
       if (updateHash) {
         if (isMon) history.replaceState(null, "", "#market-monitor");
         else if (isMac) history.replaceState(null, "", "#macro-monitor"); else if (isDaily) history.replaceState(null, "", "#daily-focus");
-        else if window.location.hash === "#daily-focus" || (window.location.hash === "#market-monitor" || window.location.hash === "#macro-monitor") {
+        else if (window.location.hash === "#daily-focus" || window.location.hash === "#market-monitor" || window.location.hash === "#macro-monitor") {
           history.replaceState(null, "", window.location.pathname + window.location.search);
         }
       }
