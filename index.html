@@ -131,6 +131,16 @@
       <p id="reg-headline" class="text-[var(--foreground)] leading-snug font-medium">正在綜合市寬、VIX、恐懼貪婪、高收益債利差與美債利率評估美港股 Risk-On / Risk-Off 狀態...</p>
       <div class="flex flex-col sm:items-end gap-0.5 shrink-0"><p id="reg-spy-ma-detail" class="text-[11px] font-mono text-[var(--muted-foreground)] shrink-0"></p><p id="reg-hk-macro-detail" class="text-[11px] font-mono text-[var(--muted-foreground)] shrink-0"></p></div>
     </div>
+      <div id="regime-factors-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-2.5 pt-2 mt-2 border-t border-[var(--border)]">
+        <div class="rounded-lg border border-[var(--border)] bg-[var(--background)]/60 p-2">
+          <div class="flex items-center justify-between mb-1.5"><span class="text-[11px] font-bold text-[var(--foreground)]">🇺🇸 美股大市狀態（10 因子）</span><span id="reg-us-net-sig" class="text-[10px] font-mono text-[var(--muted-foreground)]"></span></div>
+          <div id="reg-us-factors" class="flex flex-wrap gap-1.5 text-[10.5px]"></div>
+        </div>
+        <div class="rounded-lg border border-[var(--border)] bg-[var(--background)]/60 p-2">
+          <div class="flex items-center justify-between mb-1.5"><span class="text-[11px] font-bold text-[var(--foreground)]">🇭🇰 港股大市狀態（8 因子）</span><span id="reg-hk-net-sig" class="text-[10px] font-mono text-[var(--muted-foreground)]"></span></div>
+          <div id="reg-hk-factors" class="flex flex-wrap gap-1.5 text-[10.5px]"></div>
+        </div>
+      </div>
       <!-- US (SPY) & HK (2800.HK) Risk-On / Neutral / Risk-Off Shaded Charts (range 6M/1Y/3Y) -->
       <div id="regime-3y-wrap" class="grid grid-cols-1 lg:grid-cols-2 gap-3 pt-2.5 mt-2 border-t border-[var(--border)]">
         <div class="rounded-lg border border-[var(--border)] bg-[var(--background)] p-2.5 space-y-1.5">
@@ -170,7 +180,7 @@
           </div>
         </div>
       </div>
-    <div id="sector-momentum-wrap" class="pt-2.5 mt-2 border-t border-[var(--border)] space-y-2.5"><div class="flex items-center justify-between gap-2"><div class="text-xs font-bold text-[var(--foreground)]">🔥 美港股細分板塊動能（近 2 週 · 1 個月 · 3 個月）</div><button id="btn-sector-mom" type="button" class="px-2 py-0.5 rounded-md border border-[var(--border)] text-[11px] font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">收合</button></div><div id="sector-momentum-body" class="grid grid-cols-1 lg:grid-cols-2 gap-3"><div id="sec-mom-us" class="rounded-lg border border-[var(--border)] bg-[var(--background)]/50 p-2.5 text-xs"><div class="font-bold mb-1.5">🇺🇸 美股細分板塊動能</div><div class="text-[var(--muted-foreground)]">載入中...</div></div><div id="sec-mom-hk" class="rounded-lg border border-[var(--border)] bg-[var(--background)]/50 p-2.5 text-xs"><div class="font-bold mb-1.5">🇭🇰 港股細分板塊動能</div><div class="text-[var(--muted-foreground)]">載入中...</div></div></div></div></section>
+    <div id="sector-momentum-wrap" class="pt-2.5 mt-2 border-t border-[var(--border)] space-y-2.5"><div class="flex items-center justify-between gap-2"><div class="text-xs font-bold text-[var(--foreground)]">🔥 美港股細分板塊動能（近 2 週 · 1 個月 · 3 個月）</div><button id="btn-sector-mom" type="button" class="px-2 py-0.5 rounded-md border border-[var(--border)] text-[11px] font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">收合</button></div><div id="sector-momentum-body" class="grid grid-cols-1 lg:grid-cols-2 gap-3"><div id="sec-mom-us" class="rounded-lg border border-[var(--border)] bg-[var(--background)]/50 p-2.5 text-xs"><div class="font-bold mb-1.5">🇺🇸 美股細分板塊動能</div><div class="text-[var(--muted-foreground)]">載入中...</div></div><div id="sec-mom-hk" class="rounded-lg border border-[var(--border)] bg-[var(--background)]/50 p-2.5 text-xs"><div class="font-bold mb-1.5">🇭🇰 港股細分板塊動能</div><div class="text-[var(--muted-foreground)]">載入中...</div></div></div><div id="sec-mom-commentary" class="rounded-lg border border-[var(--border)] bg-[var(--background)]/70 p-2.5 text-[11.5px] leading-relaxed space-y-1 text-[var(--foreground)] hidden"></div></div></section>
 
     <!-- Header -->
     <header class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[var(--border)] text-xs">
@@ -5613,7 +5623,234 @@
     }
     window.addEventListener("resize", () => { if (LIVE_PORTFOLIO?.status === "live") drawNavChart(); });
 
-    async function fetchChartReturns(sym) { try { const v = typeof SUMMARY !== "undefined" && SUMMARY?.meta?.market_date ? "?v=" + encodeURIComponent(SUMMARY.meta.market_date) : ""; const res = await fetch("./data/charts/" + encodeURIComponent(sym) + ".json" + v); if (!res.ok) return [null, null, null]; const data = await res.json(); const allC = (data.preC || []).concat((data.bars || []).map(b => b[4])).filter(x => Number.isFinite(x)); const n = allC.length; if (n < 2) return [null, null, null]; const c0 = allC[n - 1]; const calc = d => (n > d && allC[n - 1 - d] !== 0) ? ((c0 - allC[n - 1 - d]) / allC[n - 1 - d]) * 100 : null; return [calc(10), calc(21), calc(63)]; } catch (_) { return [null, null, null]; } } async function renderSectorMomentum() { const btn = document.getElementById("btn-sector-mom"), body = document.getElementById("sector-momentum-body"); if (btn && body && !btn.dataset.bound) { btn.dataset.bound = "1"; btn.addEventListener("click", () => { const hidden = body.classList.toggle("hidden"); btn.textContent = hidden ? "展開" : "收合"; }); } const US_SECS = [["XLK","科技"],["SOXX","半導體"],["IGV","軟件"],["XLF","金融"],["XLV","醫療保健"],["XLE","能源"],["XLI","工業"],["XLY","非必需消費"],["XLP","必需消費"],["XLU","公用事業"],["XLB","原材料"],["XLRE","房地產"],["XLC","通訊服務"]]; const usRows = await Promise.all(US_SECS.map(async ([sym, name]) => { const [r2w, r1m, r3m] = await fetchChartReturns(sym); return { sym, name, r2w, r1m, r3m, clickSym: sym }; })); const hkStocks = (SUMMARY?.stocks || []).filter(s => s.mkt === "HK"); const getSym = s => s.symbol || s.sym; const HK_DEFS = [["科技", s => s.sector === "科技" || getSym(s) === "3033.HK"], ["金融", s => s.sector === "金融" || s.sector === "港股金融"], ["工業", s => s.sector === "工業"], ["醫療保健", s => s.sector === "醫療保健"], ["原物料", s => s.sector === "原物料"], ["非必需消費", s => s.sector === "非必需消費"], ["必需消費", s => s.sector === "必需消費"], ["地產", s => s.sector === "港股地產" || s.sector === "房地產"], ["公用事業", s => s.sector === "公用事業" || s.sector === "港股公用"], ["能源", s => s.sector === "能源"]]; const avg = arr => { const v = arr.filter(Number.isFinite); return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null; }; const hkRows = await Promise.all(HK_DEFS.map(async ([name, fn]) => { const top4 = hkStocks.filter(fn).sort((a, b) => (b.mcap_b || 0) - (a.mcap_b || 0)).slice(0, 4); if (!top4.length) return { sym: "0 隻", name, r2w: null, r1m: null, r3m: null, clickSym: "" }; const rets = await Promise.all(top4.map(s => fetchChartReturns(getSym(s)))); return { sym: top4.map(s => getSym(s).replace(".HK", "")).join("/"), name, r2w: avg(rets.map(r => r[0])), r1m: avg(rets.map(r => r[1])), r3m: avg(rets.map(r => r[2])), clickSym: getSym(top4[0]) }; })); const momTag = (r2w, r1m, r3m) => { if (!Number.isFinite(r2w)) return ["—", "text-[var(--muted)]"]; if (r2w >= 1.5 && (r1m ?? 0) >= 0 && r2w >= (r1m ?? 0) * 0.5) return ["🟢 加速轉強", "text-emerald-600 dark:text-emerald-400"]; if (r2w >= 1.0) return ["🟢 轉強反彈", "text-emerald-600 dark:text-emerald-400"]; if (r2w <= -1.0 && ((r1m ?? 0) > 1.5 || (r3m ?? 0) > 3.0)) return ["🟠 高位轉弱", "text-amber-600 dark:text-amber-400"]; if (r2w <= -1.5) return ["🔴 明顯轉弱", "text-rose-600 dark:text-rose-400"]; return ["🟡 震盪", "text-amber-500"]; }; const fmt = v => Number.isFinite(v) ? (v >= 0 ? "+" : "") + v.toFixed(1) + "%" : "—"; const pCls = v => !Number.isFinite(v) ? "text-[var(--muted)]" : v >= 0 ? "text-emerald-600 dark:text-emerald-400" : "text-rose-600 dark:text-rose-400"; const renderCol = (elId, title, rows) => { const el = document.getElementById(elId); if (!el) return; const sorted = rows.slice().sort((a, b) => (b.r2w ?? -999) - (a.r2w ?? -999)); const strong = sorted.filter(r => momTag(r.r2w, r.r1m, r.r3m)[0].startsWith("🟢")).slice(0, 3).map(r => r.name); const weak = sorted.slice().reverse().filter(r => { const t = momTag(r.r2w, r.r1m, r.r3m)[0]; return t.startsWith("🔴") || t.startsWith("🟠"); }).slice(0, 3).map(r => r.name); const summaryHtml = "<div class=\"text-[11px] text-[var(--muted)] mb-2 truncate\" title=\"轉強：" + (strong.length ? strong.join("、") : "無") + " ｜ 轉弱：" + (weak.length ? weak.join("、") : "無") + "\">轉強：<span class=\"text-[var(--foreground)] font-medium\">" + (strong.length ? strong.join("、") : "無") + "</span> ｜ 轉弱：<span class=\"text-[var(--foreground)] font-medium\">" + (weak.length ? weak.join("、") : "無") + "</span></div>"; const headHtml = "<div class=\"flex items-center justify-between mb-1\"><div class=\"text-xs font-semibold text-[var(--foreground)]\">" + title + "</div><div class=\"grid grid-cols-4 gap-2 text-[10px] text-[var(--muted)] text-right w-56\"><span>2W</span><span>1M</span><span>3M</span><span>狀態</span></div></div>"; const rowsHtml = sorted.map(r => { const [tag, tCls] = momTag(r.r2w, r.r1m, r.r3m); const clickAttr = r.clickSym ? " onclick=\"selectStock('" + r.clickSym + "')\"" : ""; const curCls = r.clickSym ? " cursor-pointer hover:bg-[var(--muted-bg)]" : ""; return "<div" + clickAttr + " class=\"flex items-center justify-between py-1 px-1.5 rounded text-[11px] border-t border-[var(--border)]/50" + curCls + "\"><div class=\"truncate pr-2\"><span class=\"font-medium text-[var(--foreground)]\">" + r.name + "</span> <span class=\"text-[10px] text-[var(--muted)] font-mono\">" + r.sym + "</span></div><div class=\"grid grid-cols-4 gap-2 text-right font-mono w-56 shrink-0\"><span class=\"" + pCls(r.r2w) + "\">" + fmt(r.r2w) + "</span><span class=\"" + pCls(r.r1m) + "\">" + fmt(r.r1m) + "</span><span class=\"" + pCls(r.r3m) + "\">" + fmt(r.r3m) + "</span><span class=\"font-sans text-[10px] " + tCls + "\">" + tag + "</span></div></div>"; }).join(""); el.innerHTML = headHtml + summaryHtml + rowsHtml; }; renderCol("sec-mom-us", "🇺🇸 美股 13 板塊 ETF", usRows); renderCol("sec-mom-hk", "🇭🇰 港股 10 細分板塊 (Top4 市值等權)", hkRows); } // Boot
+    async function renderRegimeFactors() {
+      const usBox = document.getElementById("reg-us-factors");
+      const hkBox = document.getElementById("reg-hk-factors");
+      if (!usBox && !hkBox) return;
+      const toneCls = t => t === "on"
+        ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300"
+        : t === "off"
+          ? "border-rose-500/40 bg-rose-500/10 text-rose-700 dark:text-rose-300"
+          : "border-amber-500/40 bg-amber-500/10 text-amber-700 dark:text-amber-300";
+      const renderPills = (el, items) => {
+        if (!el) return;
+        el.innerHTML = items.map(f => `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md border font-mono ${toneCls(f.tone)}" title="${f.detail || ""}"><span class="font-sans font-medium">${f.name}</span><span>${f.value}</span></span>`).join("");
+      };
+      const reg = MACRO_MONITOR?.regime || {};
+      const ind = MACRO_MONITOR?.indicators || {};
+      const mon = typeof MARKET_MONITOR !== "undefined" ? (MARKET_MONITOR || {}) : {};
+      const br = mon.breadth || {};
+      const calcNetSig = mkt => {
+        const stocks = (SUMMARY?.stocks || []).filter(s => s.mkt === mkt && !s.is_etf);
+        const mDate = SUMMARY?.meta?.market_date ? new Date(SUMMARY.meta.market_date + "T00:00:00Z").getTime() : Date.now();
+        const cut = mDate - 7 * 86400000;
+        let buys = 0, sells = 0;
+        for (const s of stocks) {
+          if (s.v15_buy_d && new Date(s.v15_buy_d + "T00:00:00Z").getTime() >= cut) buys++;
+          if (s.v15_exit_d && new Date(s.v15_exit_d + "T00:00:00Z").getTime() >= cut) sells++;
+        }
+        return { buys, sells, net: buys - sells };
+      };
+      const usNet = calcNetSig("US"), hkNet = calcNetSig("HK");
+      const usNetEl = document.getElementById("reg-us-net-sig");
+      const hkNetEl = document.getElementById("reg-hk-net-sig");
+      if (usNetEl) usNetEl.textContent = `本週新買 ${usNet.buys} − 新賣 ${usNet.sells} = ${usNet.net >= 0 ? "+" : ""}${usNet.net}`;
+      if (hkNetEl) hkNetEl.textContent = `本週新買 ${hkNet.buys} − 新賣 ${hkNet.sells} = ${hkNet.net >= 0 ? "+" : ""}${hkNet.net}`;
+      if (Array.isArray(reg.us_factors) && reg.us_factors.length >= 8 && Array.isArray(reg.hk_factors) && reg.hk_factors.length >= 6) {
+        renderPills(usBox, reg.us_factors);
+        renderPills(hkBox, reg.hk_factors);
+        return;
+      }
+      const fetchMaTrend = async sym => {
+        try {
+          const v = SUMMARY?.meta?.market_date ? "?v=" + encodeURIComponent(SUMMARY.meta.market_date) : "";
+          const r = await fetch("./data/charts/" + encodeURIComponent(sym) + ".json" + v);
+          if (!r.ok) return { val: "—", tone: "warn", rv20: null };
+          const d = await r.json();
+          const c = (d.preC || []).concat((d.bars || []).map(b => b[4])).filter(Number.isFinite);
+          if (c.length < 51) return { val: "—", tone: "warn", rv20: null };
+          const sma = (e, p) => { let s = 0; for (let i = e - p; i < e; i++) s += c[i]; return s / p; };
+          const n = c.length, m10 = sma(n, 10), p10 = sma(n - 1, 10), m20 = sma(n, 20), p20 = sma(n - 1, 20), m50 = sma(n, 50), p50 = sma(n - 1, 50);
+          let rv20 = null;
+          if (n >= 22) {
+            const rets = [];
+            for (let i = n - 20; i < n; i++) if (c[i - 1] > 0) rets.push(Math.log(c[i] / c[i - 1]));
+            if (rets.length >= 15) {
+              const mean = rets.reduce((a, b) => a + b, 0) / rets.length;
+              const v2 = rets.reduce((a, b) => a + (b - mean) ** 2, 0) / (rets.length - 1);
+              rv20 = Math.sqrt(v2 * 252) * 100;
+            }
+          }
+          if (m10 > m20 && m20 > m50 && m10 > p10 && m20 > p20 && m50 > p50) return { val: "10>20>50↑", tone: "on", rv20 };
+          if (m10 < m20 && m20 < m50 && m10 < p10 && m20 < p20 && m50 < p50) return { val: "10<20<50↓", tone: "off", rv20 };
+          return { val: m10 > m50 ? "震盪偏多" : "震盪偏弱", tone: "warn", rv20 };
+        } catch (_) { return { val: "—", tone: "warn", rv20: null }; }
+      };
+      const [spyMa, hkMa] = await Promise.all([fetchMaTrend("SPY"), fetchMaTrend("2800.HK")]);
+      const adTone = ser => {
+        if (!Array.isArray(ser) || ser.length < 21) return { val: "—", tone: "warn" };
+        const cur = Number(ser[ser.length - 1][4]), prev = Number(ser[ser.length - 21][4]);
+        if (!Number.isFinite(cur) || !Number.isFinite(prev)) return { val: "—", tone: "warn" };
+        const d = cur - prev;
+        return { val: (d >= 0 ? "+" : "") + Math.round(d), tone: d > 50 ? "on" : d < -50 ? "off" : "warn" };
+      };
+      const sp = br.SP500?.latest || {}, hs = br.HSCI?.latest || {};
+      const spAd = adTone(br.SP500?.series), hsAd = adTone(br.HSCI?.series);
+      const dxyV = ind.dxy?.latest?.value, dxy1m = ind.dxy?.latest?.chg_1m;
+      const cnyV = ind.usdcny?.latest?.value, cny1m = ind.usdcny?.latest?.chg_1m;
+      const vixV = mon.vix?.latest?.value, cnnV = mon.cnn?.latest?.score;
+      const hyV = ind.hy_oas?.latest?.value, y10V = ind.us10y?.latest?.value;
+      const vhsiV = ind.vhsi?.latest?.value ?? hkMa.rv20;
+      const usFactors = [
+        { name: "市寬", value: sp.pct50 != null ? sp.pct50.toFixed(0) + "%" : "—", tone: sp.pct50 >= 55 ? "on" : sp.pct50 <= 40 ? "off" : "warn" },
+        { name: "均線趨勢", value: spyMa.val, tone: spyMa.tone },
+        { name: "騰落指標", value: spAd.val, tone: spAd.tone },
+        { name: "升跌比率", value: sp.adr10 != null ? sp.adr10.toFixed(2) : "—", tone: sp.adr10 >= 1.15 ? "on" : sp.adr10 <= 0.85 ? "off" : "warn" },
+        { name: "美元指數", value: dxyV != null ? dxyV.toFixed(1) : "—", tone: dxy1m <= -1 ? "on" : dxy1m >= 1.5 ? "off" : "warn" },
+        { name: "VIX", value: vixV != null ? vixV.toFixed(1) : "—", tone: vixV <= 18 ? "on" : vixV >= 25 ? "off" : "warn" },
+        { name: "CNN 恐懼貪婪", value: cnnV != null ? Math.round(cnnV) + "" : "—", tone: cnnV >= 55 ? "on" : cnnV <= 35 ? "off" : "warn" },
+        { name: "HY OAS", value: hyV != null ? hyV.toFixed(2) + "%" : "—", tone: hyV <= 3.5 ? "on" : hyV >= 4.5 ? "off" : "warn" },
+        { name: "10Y 美債息", value: y10V != null ? y10V.toFixed(2) + "%" : "—", tone: y10V <= 4.2 ? "on" : y10V >= 4.6 ? "off" : "warn" },
+        { name: "本週淨買賣", value: (usNet.net >= 0 ? "+" : "") + usNet.net, tone: usNet.net > 0 ? "on" : usNet.net < 0 ? "off" : "warn" }
+      ];
+      const hkFactors = [
+        { name: "市寬", value: hs.pct50 != null ? hs.pct50.toFixed(0) + "%" : "—", tone: hs.pct50 >= 55 ? "on" : hs.pct50 <= 40 ? "off" : "warn" },
+        { name: "均線趨勢", value: hkMa.val, tone: hkMa.tone },
+        { name: "美元指數", value: dxyV != null ? dxyV.toFixed(1) : "—", tone: dxy1m <= -1 ? "on" : dxy1m >= 1.0 ? "off" : "warn" },
+        { name: "人民幣", value: cnyV != null ? cnyV.toFixed(3) : "—", tone: cny1m <= -0.5 ? "on" : cny1m >= 0.8 ? "off" : "warn" },
+        { name: "恒指波幅", value: vhsiV != null ? vhsiV.toFixed(1) : "—", tone: vhsiV <= 20 ? "on" : vhsiV >= 28 ? "off" : "warn" },
+        { name: "騰落指標", value: hsAd.val, tone: hsAd.tone },
+        { name: "升跌比率", value: hs.adr10 != null ? hs.adr10.toFixed(2) : "—", tone: hs.adr10 >= 1.15 ? "on" : hs.adr10 <= 0.85 ? "off" : "warn" },
+        { name: "本週淨買賣", value: (hkNet.net >= 0 ? "+" : "") + hkNet.net, tone: hkNet.net > 0 ? "on" : hkNet.net < 0 ? "off" : "warn" }
+      ];
+      renderPills(usBox, usFactors);
+      renderPills(hkBox, hkFactors);
+    }
+    async function fetchChartReturns(sym) { try { const v = typeof SUMMARY !== "undefined" && SUMMARY?.meta?.market_date ? "?v=" + encodeURIComponent(SUMMARY.meta.market_date) : ""; const res = await fetch("./data/charts/" + encodeURIComponent(sym) + ".json" + v); if (!res.ok) return [null, null, null]; const data = await res.json(); const allC = (data.preC || []).concat((data.bars || []).map(b => b[4])).filter(x => Number.isFinite(x)); const n = allC.length; if (n < 2) return [null, null, null]; const c0 = allC[n - 1]; const calc = d => (n > d && allC[n - 1 - d] !== 0) ? ((c0 - allC[n - 1 - d]) / allC[n - 1 - d]) * 100 : null; return [calc(10), calc(21), calc(63)]; } catch (_) { return [null, null, null]; } }
+    async function renderSectorMomentum() {
+      const btn = document.getElementById("btn-sector-mom"), body = document.getElementById("sector-momentum-body");
+      if (btn && body && !btn.dataset.bound) {
+        btn.dataset.bound = "1";
+        btn.addEventListener("click", () => {
+          const hidden = body.classList.toggle("hidden");
+          const cmt = document.getElementById("sec-mom-commentary");
+          if (cmt) cmt.classList.toggle("hidden", hidden);
+          btn.textContent = hidden ? "展開" : "收合";
+        });
+      }
+      const US_SECS = [["XLK","科技"],["SOXX","半導體"],["IGV","軟件"],["XLF","金融"],["XLV","醫療保健"],["XLE","能源"],["XLI","工業"],["XLY","非必需消費"],["XLP","必需消費"],["XLU","公用事業"],["XLB","原材料"],["XLRE","房地產"],["XLC","通訊服務"]];
+      const usRows = await Promise.all(US_SECS.map(async ([sym, name]) => {
+        const [r2w, r1m, r3m] = await fetchChartReturns(sym);
+        return { sym, name, r2w, r1m, r3m, clickSym: sym, outliers: [] };
+      }));
+      const HSICS_OVERRIDE = {
+        "0700.HK":"資訊科技業","9988.HK":"資訊科技業","0981.HK":"資訊科技業","1810.HK":"資訊科技業","9999.HK":"資訊科技業","3690.HK":"資訊科技業","9618.HK":"資訊科技業","0992.HK":"資訊科技業","9888.HK":"資訊科技業","1024.HK":"資訊科技業","2382.HK":"資訊科技業","0285.HK":"資訊科技業",
+        "0857.HK":"能源業","1088.HK":"能源業","0883.HK":"能源業","0386.HK":"能源業",
+        "0941.HK":"電訊業","0762.HK":"電訊業",
+        "2899.HK":"原材料業","1378.HK":"原材料業",
+        "0300.HK":"非必需性消費","1211.HK":"非必需性消費","0669.HK":"非必需性消費","2020.HK":"非必需性消費","6690.HK":"非必需性消費","9961.HK":"非必需性消費","9992.HK":"非必需性消費","0027.HK":"非必需性消費","0175.HK":"非必需性消費","1929.HK":"非必需性消費","2015.HK":"非必需性消費","1928.HK":"非必需性消費","2313.HK":"非必需性消費","6862.HK":"非必需性消費","2331.HK":"非必需性消費","0881.HK":"非必需性消費",
+        "9633.HK":"必需性消費","2319.HK":"必需性消費","0288.HK":"必需性消費","1876.HK":"必需性消費","0322.HK":"必需性消費","0291.HK":"必需性消費","1044.HK":"必需性消費",
+        "2359.HK":"醫療保健業","3692.HK":"醫療保健業","2269.HK":"醫療保健業","6618.HK":"醫療保健業","1177.HK":"醫療保健業","1093.HK":"醫療保健業","1099.HK":"醫療保健業","0241.HK":"醫療保健業",
+        "0066.HK":"工業","2057.HK":"工業","0316.HK":"工業","2618.HK":"工業","0868.HK":"工業","0968.HK":"工業",
+        "0267.HK":"綜合企業","0001.HK":"綜合企業"
+      };
+      const SEC_TO_HSICS = {
+        "科技":"資訊科技業","金融":"金融業","港股金融":"金融業","工業":"工業","醫療保健":"醫療保健業",
+        "原物料":"原材料業","非必需消費":"非必需性消費","必需消費":"必需性消費",
+        "港股地產":"地產建築業","房地產":"地產建築業","公用事業":"公用事業","港股公用":"公用事業",
+        "能源":"能源業","通訊服務":"電訊業"
+      };
+      const HSICS_LIST = [
+        ["資訊科技業","HSCIIT"],["金融業","HSCIF"],["非必需性消費","HSCICD"],["必需性消費","HSCICS"],
+        ["醫療保健業","HSCIH"],["工業","HSCIIG"],["能源業","HSCIEN"],["原材料業","HSCIMT"],
+        ["地產建築業","HSCIPC"],["公用事業","HSCIU"],["電訊業","HSCITL"],["綜合企業","HSCICG"]
+      ];
+      const hkStocks = (SUMMARY?.stocks || []).filter(s => s.mkt === "HK" && !s.is_etf);
+      const getSym = s => s.symbol || s.sym;
+      const mapHsics = s => HSICS_OVERRIDE[getSym(s)] || SEC_TO_HSICS[s.sector] || null;
+      const wAvg = (pairs) => {
+        let num = 0, den = 0;
+        for (const [val, w] of pairs) { if (Number.isFinite(val) && w > 0) { num += val * w; den += w; } }
+        return den > 0 ? num / den : null;
+      };
+      const hkRows = await Promise.all(HSICS_LIST.map(async ([name, code]) => {
+        const mems = hkStocks.filter(s => mapHsics(s) === name).sort((a, b) => (b.mcap_b || 0) - (a.mcap_b || 0));
+        const top = mems.slice(0, 6);
+        if (!top.length) return { sym: code, name, r2w: null, r1m: null, r3m: null, clickSym: "", outliers: [], count: 0 };
+        const rets = await Promise.all(top.map(s => fetchChartReturns(getSym(s))));
+        const ws = top.map(s => Math.max(Number(s.mcap_b) || 1, 1));
+        const r2w = wAvg(rets.map((r, i) => [r[0], ws[i]]));
+        const r1m = wAvg(rets.map((r, i) => [r[1], ws[i]]));
+        const r3m = wAvg(rets.map((r, i) => [r[2], ws[i]]));
+        const outliers = [];
+        top.forEach((s, i) => {
+          const [s2w, s1m] = rets[i];
+          if (Number.isFinite(s2w) && Number.isFinite(s1m) && s2w >= 15 && s1m <= -12) {
+            outliers.push({ sector: name, name: (s.name || "").split(" (")[0] || getSym(s), sym: getSym(s), r2w: s2w, r1m: s1m });
+          }
+        });
+        return { sym: `${code} · ${mems.length}隻`, name, r2w, r1m, r3m, clickSym: getSym(top[0]), outliers, count: mems.length };
+      }));
+      const momTag = (r2w, r1m, r3m) => {
+        if (!Number.isFinite(r2w)) return ["—", "text-[var(--muted)]"];
+        if (r2w >= 1.5 && (r1m ?? 0) >= 0 && r2w >= (r1m ?? 0) * 0.5) return ["🟢 加速轉強", "text-emerald-600 dark:text-emerald-400"];
+        if (r2w >= 1.0) return ["🟢 轉強反彈", "text-emerald-600 dark:text-emerald-400"];
+        if (r2w <= -1.0 && ((r1m ?? 0) > 1.5 || (r3m ?? 0) > 3.0)) return ["🟠 高位轉弱", "text-amber-600 dark:text-amber-400"];
+        if (r2w <= -1.5) return ["🔴 明顯轉弱", "text-rose-600 dark:text-rose-400"];
+        return ["🟡 震盪", "text-amber-500"];
+      };
+      const fmt = v => Number.isFinite(v) ? (v >= 0 ? "+" : "") + v.toFixed(1) + "%" : "—";
+      const pCls = v => !Number.isFinite(v) ? "text-[var(--muted)]" : v >= 0 ? "text-emerald-600 dark:text-emerald-400" : "text-rose-600 dark:text-rose-400";
+      const renderCol = (elId, title, rows) => {
+        const el = document.getElementById(elId);
+        if (!el) return;
+        const sorted = rows.slice().sort((a, b) => (b.r2w ?? -999) - (a.r2w ?? -999));
+        const strong = sorted.filter(r => momTag(r.r2w, r.r1m, r.r3m)[0].startsWith("🟢")).slice(0, 3).map(r => r.name);
+        const weak = sorted.slice().reverse().filter(r => { const t = momTag(r.r2w, r.r1m, r.r3m)[0]; return t.startsWith("🔴") || t.startsWith("🟠"); }).slice(0, 3).map(r => r.name);
+        const summaryHtml = "<div class=\"text-[11px] text-[var(--muted)] mb-2 truncate\" title=\"轉強：" + (strong.length ? strong.join("、") : "無") + " ｜ 轉弱：" + (weak.length ? weak.join("、") : "無") + "\">轉強：<span class=\"text-[var(--foreground)] font-medium\">" + (strong.length ? strong.join("、") : "無") + "</span> ｜ 轉弱：<span class=\"text-[var(--foreground)] font-medium\">" + (weak.length ? weak.join("、") : "無") + "</span></div>";
+        const headHtml = "<div class=\"flex items-center justify-between mb-1\"><div class=\"text-xs font-semibold text-[var(--foreground)]\">" + title + "</div><div class=\"grid grid-cols-4 gap-2 text-[10px] text-[var(--muted)] text-right w-56\"><span>2W</span><span>1M</span><span>3M</span><span>狀態</span></div></div>";
+        const rowsHtml = sorted.map(r => {
+          const [tag, tCls] = momTag(r.r2w, r.r1m, r.r3m);
+          const clickAttr = r.clickSym ? " onclick=\"selectStock('" + r.clickSym + "')\"" : "";
+          const curCls = r.clickSym ? " cursor-pointer hover:bg-[var(--muted-bg)]" : "";
+          return "<div" + clickAttr + " class=\"flex items-center justify-between py-1 px-1.5 rounded text-[11px] border-t border-[var(--border)]/50" + curCls + "\"><div class=\"truncate pr-2\"><span class=\"font-medium text-[var(--foreground)]\">" + r.name + "</span> <span class=\"text-[10px] text-[var(--muted)] font-mono\">" + r.sym + "</span></div><div class=\"grid grid-cols-4 gap-2 text-right font-mono w-56 shrink-0\"><span class=\"" + pCls(r.r2w) + "\">" + fmt(r.r2w) + "</span><span class=\"" + pCls(r.r1m) + "\">" + fmt(r.r1m) + "</span><span class=\"" + pCls(r.r3m) + "\">" + fmt(r.r3m) + "</span><span class=\"font-sans text-[10px] " + tCls + "\">" + tag + "</span></div></div>";
+        }).join("");
+        el.innerHTML = headHtml + summaryHtml + rowsHtml;
+      };
+      renderCol("sec-mom-us", "🇺🇸 美股 13 板塊 ETF", usRows);
+      renderCol("sec-mom-hk", "🇭🇰 港股 · 恒生綜合行業分類（12 行業 · 市值加權）", hkRows);
+      const cmtEl = document.getElementById("sec-mom-commentary");
+      if (cmtEl) {
+        const analyze = (rows) => {
+          const valid = rows.filter(r => Number.isFinite(r.r2w));
+          const leaders = valid.filter(r => (r.r1m ?? 0) > 1 && (r.r3m ?? 0) > 2 && r.r2w >= 0).sort((a, b) => (b.r1m ?? 0) - (a.r1m ?? 0)).slice(0, 3).map(r => r.name);
+          const turning = valid.filter(r => r.r2w >= 1.5 && ((r.r1m ?? 0) < 0 || (r.r3m ?? 0) < 0)).sort((a, b) => b.r2w - a.r2w).slice(0, 3).map(r => r.name);
+          const fading = valid.filter(r => r.r2w <= -1.0 && ((r.r1m ?? 0) > 1.5 || (r.r3m ?? 0) > 3)).sort((a, b) => a.r2w - b.r2w).slice(0, 2).map(r => r.name);
+          const weak = valid.filter(r => r.r2w <= -1.0 && (r.r1m ?? 0) <= 0).sort((a, b) => a.r2w - b.r2w).slice(0, 3).map(r => r.name);
+          const parts = [];
+          if (leaders.length) parts.push(`${leaders.join("、")}持續領先`);
+          if (turning.length) parts.push(`轉強／止跌跡象見於${turning.join("、")}`);
+          if (fading.length) parts.push(`${fading.join("、")}高位回吐`);
+          if (weak.length) parts.push(`${weak.join("、")}持續偏弱`);
+          return parts.length ? parts.join("；") + "。" : "各板塊短線窄幅震盪，未見明顯單邊輪動。";
+        };
+        const hkSum = analyze(hkRows);
+        const usSum = analyze(usRows);
+        const allOutliers = hkRows.flatMap(r => r.outliers || []);
+        const tips = [];
+        allOutliers.slice(0, 2).forEach(o => {
+          tips.push(`${o.sector}短線急彈唔好當轉強，主因${o.name}（${o.sym}）單股死貓彈（2W ${fmt(o.r2w)}，但 1M ${fmt(o.r1m)}）`);
+        });
+        const hkDeadCat = hkRows.filter(r => Number.isFinite(r.r2w) && Number.isFinite(r.r1m) && r.r2w >= 6 && r.r1m <= -5 && !allOutliers.some(o => o.sector === r.name));
+        hkDeadCat.slice(0, 1).forEach(r => {
+          tips.push(`${r.name}兩週 ${fmt(r.r2w)} 但一個月仍 ${fmt(r.r1m)}，屬跌深反彈，仍需觀察能否站穩`);
+        });
+        tips.push(`港股行業表現按 HSCI ${hkStocks.length} 隻成分股（每行業頭 6 大市值加權）編製，未納入 HSCI 宇宙嘅新股／題材股（如 MiniMax、智譜等）動能表未包`);
+        cmtEl.innerHTML = `<div><span class="font-bold text-[var(--foreground)]">💬 一句判斷：</span><span class="font-medium">港股</span>—${hkSum} <span class="font-medium">美股</span>—${usSum}</div><div class="text-[var(--muted-foreground)]"><span class="font-bold text-[var(--foreground)]">⚠️ 提一提：</span>${tips.join("；")}。</div>`;
+        cmtEl.classList.remove("hidden");
+      }
+    }
+    // Boot
     (async function boot() {
       try {
         const [res, btRes, efRes, monRes, bcRes, macRes, lpRes] = await Promise.all([
@@ -5638,7 +5875,7 @@
         }
         if (macRes && macRes.ok) {
           MACRO_MONITOR = await macRes.json();
-          renderRiskRegimeBanner();
+          renderRiskRegimeBanner(); renderRegimeFactors();
         }
         if (btRes && btRes.ok) {
           BACKTEST = await btRes.json();
