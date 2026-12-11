@@ -675,6 +675,10 @@
           <!-- Toolbar: 8-Year Timeframes + Overlays + One-Click Resonance On/Off Switch -->
           <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
             <div class="flex flex-wrap items-center gap-1">
+              <div class="inline-flex rounded-md border border-[var(--border)] bg-[var(--background)] p-0.5 mr-1">
+                <button data-tf="D" class="tf-btn px-2 py-0.5 rounded font-mono font-bold transition-colors cursor-pointer">日線</button>
+                <button data-tf="W" class="tf-btn px-2 py-0.5 rounded font-mono font-bold transition-colors cursor-pointer">週線</button>
+              </div>
               <button data-rng="65"   class="rng-btn px-2 py-1 rounded-md border border-[var(--border)] font-mono">3M</button>
               <button data-rng="130"  class="rng-btn px-2 py-1 rounded-md border border-[var(--border)] font-mono">6M</button>
               <button data-rng="252"  class="rng-btn px-2 py-1 rounded-md border border-[var(--border)] font-mono">1Y</button>
@@ -691,11 +695,11 @@
             </div>
             <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[var(--muted-foreground)]">
               <label class="inline-flex items-center gap-1 cursor-pointer"><input id="ov-v15ch" type="checkbox" checked class="accent-[var(--primary)]" /><span>V15通道</span></label>
+              <label class="inline-flex items-center gap-1 cursor-pointer"><input id="ov-v15res" type="checkbox" checked class="accent-[#eab308]" /><span style="color:#d97706" class="font-semibold">抄底/共振清倉</span></label>
               <label class="inline-flex items-center gap-1 cursor-pointer"><input id="ov-ma10"  type="checkbox" checked class="accent-[#d97706]" /><span style="color:#d97706" class="font-semibold">10MA</span></label>
               <label class="inline-flex items-center gap-1 cursor-pointer"><input id="ov-ma20"  type="checkbox" checked class="accent-[#ea580c]" /><span style="color:#ea580c" class="font-semibold">20MA</span></label>
-              <label class="inline-flex items-center gap-1 cursor-pointer"><input id="ov-ma60"  type="checkbox" checked class="accent-[#0284c7]" /><span style="color:#0284c7" class="font-semibold">60MA</span></label>
+              <label class="inline-flex items-center gap-1 cursor-pointer"><input id="ov-ma50"  type="checkbox" checked class="accent-[#0284c7]" /><span style="color:#0284c7" class="font-semibold">50MA</span></label>
               <label class="inline-flex items-center gap-1 cursor-pointer"><input id="ov-ma100" type="checkbox" checked class="accent-[#9333ea]" /><span style="color:#9333ea" class="font-semibold">100MA</span></label>
-              <label class="inline-flex items-center gap-1 cursor-pointer"><input id="ov-ma120" type="checkbox" class="accent-[#ff8800]" /><span style="color:#ff8800" class="font-semibold">120MA</span></label>
               <label class="inline-flex items-center gap-1 cursor-pointer"><input id="ov-ma200" type="checkbox" checked class="accent-[#94a3b8]" /><span class="font-semibold">200MA</span></label>
               <label class="inline-flex items-center gap-1 cursor-pointer"><input id="ov-sig"   type="checkbox" checked class="accent-[var(--primary)]" /><span>訊號</span></label>
               <label class="inline-flex items-center gap-1 cursor-pointer"><input id="ov-vol"   type="checkbox" checked class="accent-[var(--primary)]" /><span>量</span></label>
@@ -1150,7 +1154,8 @@
     let dragStartX = 0;
     let dragStartEnd = 0;
 
-    const overlays = { v15ch: true, ma10: true, ma20: true, ma60: true, ma100: true, ma120: false, ma200: true, sig: true, vol: true, res: false };
+    const overlays = { v15ch: true, v15res: true, ma10: true, ma20: true, ma50: true, ma100: true, ma200: true, sig: true, vol: true, res: false };
+    let chartTF = "D";
 
     function updateResToggleBtn() {
       const btn = document.getElementById("btn-res-toggle");
@@ -1647,17 +1652,82 @@
     }
 
     function ensureChartMAs(data) {
-      if (!data || !data.bars || data.sma20) return data;
+      if (!data || !data.bars || data.sma50) return data;
       const pre = data.preC || [];
       const allC = pre.concat(data.bars.map(b => b[4]));
       const off = pre.length;
       data.sma10  = _calcSMA(allC, 10, off);
       data.sma20  = _calcSMA(allC, 20, off);
-      data.sma60  = _calcSMA(allC, 60, off);
+      data.sma50  = _calcSMA(allC, 50, off);
       data.sma100 = _calcSMA(allC, 100, off);
-      data.sma120 = _calcSMA(allC, 120, off);
       data.sma200 = _calcSMA(allC, 200, off);
       return data;
+    }
+
+    function getWeeklyChart(daily) {
+      if (!daily || !daily.bars) return daily;
+      if (daily._weekly) return daily._weekly;
+      const isoWeekKey = (ds) => {
+        const dt = new Date(ds + "T00:00:00Z");
+        const day = dt.getUTCDay() || 7;
+        dt.setUTCDate(dt.getUTCDate() + 4 - day);
+        const yStart = new Date(Date.UTC(dt.getUTCFullYear(), 0, 1));
+        const wk = Math.ceil((((dt - yStart) / 86400000) + 1) / 7);
+        return dt.getUTCFullYear() + "-W" + String(wk).padStart(2, "0");
+      };
+      const bars = [], sma10 = [], sma20 = [], sma50 = [], sma100 = [], sma200 = [], v15Res3 = [], v15Sup16 = [], v15Stop = [], scores = [];
+      const dayToWk = new Array(daily.bars.length);
+      let curKey = null;
+      for (let i = 0; i < daily.bars.length; i++) {
+        const b = daily.bars[i];
+        const k = isoWeekKey(b[0]);
+        if (k !== curKey) {
+          curKey = k;
+          bars.push([b[0], b[1], b[2], b[3], b[4], b[5]]);
+          sma10.push(daily.sma10?.[i] ?? null);
+          sma20.push(daily.sma20?.[i] ?? null);
+          sma50.push(daily.sma50?.[i] ?? null);
+          sma100.push(daily.sma100?.[i] ?? null);
+          sma200.push(daily.sma200?.[i] ?? null);
+          v15Res3.push(daily.v15Res3?.[i] ?? null);
+          v15Sup16.push(daily.v15Sup16?.[i] ?? null);
+          v15Stop.push(daily.v15Stop?.[i] ?? null);
+          scores.push(daily.scores?.[i] ?? null);
+        } else {
+          const w = bars.length - 1;
+          bars[w][0] = b[0];
+          bars[w][2] = Math.max(bars[w][2], b[2]);
+          bars[w][3] = Math.min(bars[w][3], b[3]);
+          bars[w][4] = b[4];
+          bars[w][5] += b[5];
+          sma10[w]  = daily.sma10?.[i] ?? sma10[w];
+          sma20[w]  = daily.sma20?.[i] ?? sma20[w];
+          sma50[w]  = daily.sma50?.[i] ?? sma50[w];
+          sma100[w] = daily.sma100?.[i] ?? sma100[w];
+          sma200[w] = daily.sma200?.[i] ?? sma200[w];
+          v15Res3[w]  = daily.v15Res3?.[i] ?? v15Res3[w];
+          v15Sup16[w] = daily.v15Sup16?.[i] ?? v15Sup16[w];
+          v15Stop[w]  = daily.v15Stop?.[i] ?? v15Stop[w];
+          scores[w]   = daily.scores?.[i] ?? scores[w];
+        }
+        dayToWk[i] = bars.length - 1;
+      }
+      const mapSigs = (arr) => (arr || []).map(s => ({ ...s, i: dayToWk[s.i] ?? s.i }));
+      daily._weekly = {
+        ...daily,
+        bars, sma10, sma20, sma50, sma100, sma200,
+        v15Res3, v15Sup16, v15Stop, scores,
+        v15Signals: mapSigs(daily.v15Signals),
+        v14Signals: mapSigs(daily.v14Signals),
+        resSignals: mapSigs(daily.resSignals),
+      };
+      return daily._weekly;
+    }
+
+    function getActiveChart(symArg) {
+      const raw = CHART_CACHE[symArg || selectedSym];
+      if (!raw) return null;
+      return chartTF === "W" ? getWeeklyChart(raw) : raw;
     }
 
     async function loadChartData(sym) {
@@ -1968,7 +2038,7 @@
       const chg = (b[4] / prevC - 1) * 100;
       const isUp = b[4] >= b[1];
       const baseList = engine === "v15" ? (chart.v15Signals || []) : engine === "v14" ? (chart.v14Signals || []) : [];
-      const resList = overlays.res ? (chart.resSignals || []) : [];
+      const resList = overlays.res ? (chart.resSignals || []) : (engine === "v15" && overlays.v15res) ? (chart.resSignals || []).filter(s => s.type === "RES_BUY" || s.type === "RES_BUYDIV" || s.type === "RES_SELL_CONFIRM") : [];
       const sigOnBar = [...baseList.filter(s => s.i === barIdx), ...resList.filter(s => s.i === barIdx)];
 
       document.getElementById("chart-hud").innerHTML = `
@@ -1978,12 +2048,12 @@
         <span>L <strong>${fmtNum(b[3])}</strong></span>
         <span>C <strong style="color:var(${isUp ? '--success' : '--error'})">${fmtNum(b[4])} (${chg >= 0 ? '+' : ''}${chg.toFixed(2)}%)</strong></span>
         <span class="text-[var(--muted-foreground)]">Vol ${fmtVol(b[5])}</span>
-        <span style="color:#d97706">MA10 ${fmtNum(chart.sma10?.[barIdx])}</span>
-        <span style="color:#ea580c">MA20 ${fmtNum(chart.sma20?.[barIdx])}</span>
-        <span style="color:#0284c7">MA60 ${fmtNum(chart.sma60?.[barIdx])}</span>
-        <span style="color:#9333ea">MA100 ${fmtNum(chart.sma100?.[barIdx])}</span>
-        ${overlays.ma120 ? `<span style="color:#ff8800">MA120 ${fmtNum(chart.sma120?.[barIdx])}</span>` : ''}
-        <span class="text-[var(--muted-foreground)]">MA200 ${fmtNum(chart.sma200?.[barIdx])}</span>
+        <span class="px-1 rounded bg-[var(--card)] border border-[var(--border)] text-[10px]">${chartTF === "W" ? "週線" : "日線"}</span>
+        <span style="color:#d97706">10MA ${fmtNum(chart.sma10?.[barIdx])}</span>
+        <span style="color:#ea580c">20MA ${fmtNum(chart.sma20?.[barIdx])}</span>
+        <span style="color:#0284c7">50MA ${fmtNum(chart.sma50?.[barIdx])}</span>
+        <span style="color:#9333ea">100MA ${fmtNum(chart.sma100?.[barIdx])}</span>
+        <span class="text-[var(--muted-foreground)]">200MA ${fmtNum(chart.sma200?.[barIdx])}</span>
         <span style="color:var(--warning)">阻力 ${fmtNum(chart.v15Res3?.[barIdx])}</span>
         <span style="color:var(--chart-2)">支撐 ${fmtNum(chart.v15Sup16?.[barIdx])}</span>
         <span style="color:var(--error)">風險線 ${fmtNum(chart.v15Stop?.[barIdx])}</span>
@@ -2013,7 +2083,7 @@
     }
 
     function drawKLine(chartArg) {
-      const chart = chartArg || CHART_CACHE[selectedSym];
+      const chart = chartArg || getActiveChart();
       if (!chart) return;
       const bars = chart.bars;
       const n = bars.length;
@@ -2130,20 +2200,22 @@
       }
 
       if (overlays.ma200) drawLine(chart.sma200, colMuted, 1.9, [6, 3]);
-      if (overlays.ma120) drawLine(chart.sma120, "#ff8800", 1.5);
       if (overlays.ma100) drawLine(chart.sma100, "#9333ea", 1.35);
-      if (overlays.ma60)  drawLine(chart.sma60,  "#0284c7", 1.35);
+      if (overlays.ma50)  drawLine(chart.sma50,  "#0284c7", 1.35);
       if (overlays.ma20)  drawLine(chart.sma20,  "#ea580c", 1.25);
       if (overlays.ma10)  drawLine(chart.sma10,  "#d97706", 1.15);
 
       // Build fast lookup for Resonance K-line gradient highlights ONLY when overlays.res is ON!
       const resBarMap = new Map();
       const visResSigs = [];
-      if (overlays.res && chart.resSignals) {
+      const showV15Res = !overlays.res && engine === "v15" && overlays.v15res;
+      if ((overlays.res || showV15Res) && chart.resSignals) {
         for (const s of chart.resSignals) {
           if (s.i < start || s.i >= end) continue;
+          if (showV15Res && s.type !== "RES_BUY" && s.type !== "RES_BUYDIV" && s.type !== "RES_SELL_CONFIRM") continue;
           visResSigs.push(s);
           if (s.type === "RES_BUY" || s.type === "RES_BUYDIV") resBarMap.set(s.i, "GOLD");
+          else if (s.type === "RES_SELL_CONFIRM") resBarMap.set(s.i, "GREEN");
           else if (s.type === "RES_SELL" || s.type === "RES_SELLDIV") resBarMap.set(s.i, "BLUE");
           else if (s.type === "RES_TREND_ADD") resBarMap.set(s.i, "CYAN");
           else if (s.type === "RES_TREND_SHORT") resBarMap.set(s.i, "MAGENTA");
@@ -2154,6 +2226,7 @@
       const bodyW = Math.max(1.0, Math.min(12, stepX * 0.7));
       const hlPalettes = {
         GOLD:    ["#FFD700", "#FFDD55", "#FFE68F", "#FFF9E6"],
+        GREEN:   ["#16A34A", "#22C55E", "#4ADE80", "#DCFCE7"],
         BLUE:    ["#1D4ED8", "#3B82F6", "#60A5FA", "#BFDBFE"],
         CYAN:    ["#00C8E6", "#22D3EE", "#67E8F9", "#CFFAFE"],
         MAGENTA: ["#DB2777", "#EC4899", "#F472B6", "#FCE7F3"],
@@ -2213,10 +2286,10 @@
       }
 
       // Resonance Strategy Markers + TP1/TP2/TP3/SL + RP! (ONLY when overlays.res is ON!)
-      if (overlays.res) {
+      if (overlays.res || showV15Res) {
         const resTxtMap = {
-          RES_BUY:          { txt: "BUY",       top: false, off: 8  },
-          RES_BUYDIV:       { txt: "BUY底背離",  top: false, off: 8  },
+          RES_BUY:          { txt: "抄底",       top: false, off: 8  },
+          RES_BUYDIV:       { txt: "抄底底背離",  top: false, off: 8  },
           RES_BUY_CONFIRM:  { txt: "★共振加倉",  top: false, off: 21 },
           RES_TREND_ADD:    { txt: "+6順勢多",   top: false, off: 8  },
           RES_SELL:         { txt: "SELL",      top: true,  off: 8  },
@@ -2783,9 +2856,11 @@
       }
     }));
     document.querySelectorAll(".rng-btn").forEach(b => b.addEventListener("click", () => {
-      const chart = CHART_CACHE[selectedSym];
+      const chart = getActiveChart();
       if (!chart) return;
-      viewBars = Math.min(Number(b.dataset.rng), chart.bars.length);
+      const rawBars = Number(b.dataset.rng);
+      const targetBars = chartTF === "W" ? Math.max(13, Math.round(rawBars / 5)) : rawBars;
+      viewBars = Math.min(targetBars, chart.bars.length);
       viewEnd = chart.bars.length; focusIdx = null;
       updateRangeBtns(); drawKLine(chart);
     }));
@@ -2801,13 +2876,35 @@
       viewBars = c.bars.length; viewEnd = c.bars.length; focusIdx = null;
       updateRangeBtns(); drawKLine();
     });
-    [["ov-v15ch","v15ch"],["ov-ma10","ma10"],["ov-ma20","ma20"],["ov-ma60","ma60"],["ov-ma100","ma100"],["ov-ma120","ma120"],["ov-ma200","ma200"],["ov-sig","sig"],["ov-vol","vol"]].forEach(([id, key]) => {
-      document.getElementById(id).addEventListener("change", e => {
+    function updateTFBtns() {
+      document.querySelectorAll(".tf-btn").forEach(b => {
+        const active = b.dataset.tf === chartTF;
+        b.classList.toggle("bg-[var(--primary)]", active);
+        b.classList.toggle("text-white", active);
+      });
+    }
+    updateTFBtns();
+    document.querySelectorAll(".tf-btn").forEach(b => b.addEventListener("click", () => {
+      if (chartTF === b.dataset.tf) return;
+      chartTF = b.dataset.tf;
+      updateTFBtns();
+      const chart = getActiveChart();
+      if (!chart) return;
+      viewBars = Math.min(chartTF === "W" ? 52 : 120, chart.bars.length);
+      viewEnd = chart.bars.length;
+      focusIdx = null;
+      hoverIdx = null;
+      updateRangeBtns();
+      updateHUD(chart, chart.bars.length - 1);
+      drawKLine(chart);
+    }));
+    [["ov-v15ch","v15ch"],["ov-v15res","v15res"],["ov-ma10","ma10"],["ov-ma20","ma20"],["ov-ma50","ma50"],["ov-ma100","ma100"],["ov-ma200","ma200"],["ov-sig","sig"],["ov-vol","vol"]].forEach(([id, key]) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.addEventListener("change", e => {
         overlays[key] = e.target.checked;
-        if (key === "ma120" && selectedSym && CHART_CACHE[selectedSym]) {
-          renderStockInspector(CHART_CACHE[selectedSym]);
-          updateHUD(CHART_CACHE[selectedSym], hoverIdx != null ? hoverIdx : CHART_CACHE[selectedSym].bars.length - 1);
-        }
+        const chart = getActiveChart();
+        if (chart) updateHUD(chart, hoverIdx != null ? hoverIdx : chart.bars.length - 1);
         drawKLine();
       });
     });
