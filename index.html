@@ -114,11 +114,14 @@
           <span class="font-bold text-[var(--foreground)]">🌡️ 大市風險狀態：</span>
           <span id="reg-us-badge" class="font-mono font-bold px-2 py-0.5 rounded-md border border-[var(--border)] bg-[var(--background)]">載入美股狀態...</span>
           <span id="reg-hk-badge" class="font-mono font-bold px-2 py-0.5 rounded-md border border-[var(--border)] bg-[var(--background)]">載入港股狀態...</span>
+          <span id="reg-spy-ma-badge" class="px-2 py-0.5 rounded-full border text-[11px] font-bold">SPY 均線：載入中</span>
         </div>
         <div class="flex flex-wrap lg:flex-nowrap items-center justify-between lg:justify-end gap-2 min-w-0">
-          <p id="reg-headline" class="text-[var(--foreground)] leading-snug lg:text-right font-medium">
+          <div class="min-w-0 lg:text-right space-y-0.5">
+            <p id="reg-headline" class="text-[var(--foreground)] leading-snug lg:text-right font-medium">
             正在綜合市寬、VIX、恐懼貪婪、高收益債利差與美債利率評估美港股 Risk-On / Risk-Off 狀態...
           </p>
+       <p id="reg-spy-ma-detail" class="text-[11px] font-mono text-[var(--muted-foreground)]"></p></div>
           <button id="btn-regime-3y" class="shrink-0 px-2 py-1 rounded-md border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] font-mono text-[11px] font-semibold cursor-pointer">▾ 收合風險圖</button>
         </div>
       </div>
@@ -4494,7 +4497,13 @@
         const worst = (reg.us_tone === "off" || reg.hk_tone === "off") ? "off" : (reg.us_tone === "warn" || reg.hk_tone === "warn") ? "warn" : "on";
         banner.style.borderColor = toneStyle(worst).bd;
       }
-
+(  (async () => { const spyBadgeEl = document.getElementById("reg-spy-ma-badge"); const spyDetailEl = document.getElementById("reg-spy-ma-detail"); if (!spyBadgeEl && !spyDetailEl) return; try {
+      const v = typeof SUMMARY !== "undefined" && SUMMARY?.meta?.market_date ? "?v=" + encodeURIComponent(SUMMARY.meta.market_date) : ""; const res = await fetch("./data/charts/SPY.json" + v); if (!res.ok) throw new Error("HTTP " + res.status); const data = await res.json(); const allC = (data.preC || []).concat((data.bars || []).map(b => b[4])).filter(x => Number.isFinite(x)); if (allC.length < 51) throw new Error("insufficient bars");
+      const sma = (end, p) => { let s = 0; for (let i = end - p; i < end; i++) s += allC[i]; return s / p; }; const n = allC.length, ma10 = sma(n, 10), p10 = sma(n - 1, 10), ma20 = sma(n, 20), p20 = sma(n - 1, 20), ma50 = sma(n, 50), p50 = sma(n - 1, 50); const arr = (c, p) => c > p ? "↑" : c < p ? "↓" : "→"; const a10 = arr(ma10, p10), a20 = arr(ma20, p20), a50 = arr(ma50, p50);
+      const isBull = ma10 > ma20 && ma20 > ma50 && ma10 > p10 && ma20 > p20 && ma50 > p50; const isBear = ma10 < ma20 && ma20 < ma50 && ma10 < p10 && ma20 < p20 && ma50 < p50; const st = toneStyle(isBull ? "on" : isBear ? "off" : "warn");
+      if (spyBadgeEl) { spyBadgeEl.textContent = isBull ? "🟢 好轉（10>20>50 齊向上）" : isBear ? "🔴 Risk Off（10<20<50 齊向下）" : "🟡 均線震盪／未同步"; spyBadgeEl.style.color = st.fg; spyBadgeEl.style.background = st.bg; spyBadgeEl.style.borderColor = st.bd; }
+      const ord = (a, b) => a > b ? ">" : a < b ? "<" : "="; const syncTxt = (a10 === "↑" && a20 === "↑" && a50 === "↑") ? "三線齊向上" : (a10 === "↓" && a20 === "↓" && a50 === "↓") ? "三線齊向下" : "方向未同步"; if (spyDetailEl) spyDetailEl.textContent = "SPY 均線：10MA " + ma10.toFixed(2) + a10 + " · 20MA " + ma20.toFixed(2) + a20 + " · 50MA " + ma50.toFixed(2) + a50 + "（10MA " + ord(ma10, ma20) + " 20MA " + ord(ma20, ma50) + " 50MA｜" + syncTxt + "）"; } catch (_) { if (spyBadgeEl) { const st = toneStyle("warn"); spyBadgeEl.textContent = "SPY 均線：暫無數據"; spyBadgeEl.style.color = st.fg; spyBadgeEl.style.background = st.bg; spyBadgeEl.style.borderColor = st.bd; } } })();
+      
       // Regime 圖表頭（區間起止＋佔比跟所選範圍）+ Charts
       const r3 = MACRO_MONITOR.regime_3y;
       if (r3) {
