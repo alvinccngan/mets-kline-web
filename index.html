@@ -4497,7 +4497,7 @@
         const worst = (reg.us_tone === "off" || reg.hk_tone === "off") ? "off" : (reg.us_tone === "warn" || reg.hk_tone === "warn") ? "warn" : "on";
         banner.style.borderColor = toneStyle(worst).bd;
       }
-( (async () => { const spyBadgeEl = document.getElementById("reg-spy-ma-badge"); const spyDetailEl = document.getElementById("reg-spy-ma-detail"); if (!spyBadgeEl && !spyDetailEl) return; try {
+        (async () => { const spyBadgeEl = document.getElementById("reg-spy-ma-badge"); const spyDetailEl = document.getElementById("reg-spy-ma-detail"); if (!spyBadgeEl && !spyDetailEl) return; try {
       const v = typeof SUMMARY !== "undefined" && SUMMARY?.meta?.market_date ? "?v=" + encodeURIComponent(SUMMARY.meta.market_date) : ""; const res = await fetch("./data/charts/SPY.json" + v); if (!res.ok) throw new Error("HTTP " + res.status); const data = await res.json(); const allC = (data.preC || []).concat((data.bars || []).map(b => b[4])).filter(x => Number.isFinite(x)); if (allC.length < 51) throw new Error("insufficient bars");
       const sma = (end, p) => { let s = 0; for (let i = end - p; i < end; i++) s += allC[i]; return s / p; }; const n = allC.length, ma10 = sma(n, 10), p10 = sma(n - 1, 10), ma20 = sma(n, 20), p20 = sma(n - 1, 20), ma50 = sma(n, 50), p50 = sma(n - 1, 50); const arr = (c, p) => c > p ? "↑" : c < p ? "↓" : "→"; const a10 = arr(ma10, p10), a20 = arr(ma20, p20), a50 = arr(ma50, p50);
       const isBull = ma10 > ma20 && ma20 > ma50 && ma10 > p10 && ma20 > p20 && ma50 > p50; const isBear = ma10 < ma20 && ma20 < ma50 && ma10 < p10 && ma20 < p20 && ma50 < p50; const st = toneStyle(isBull ? "on" : isBear ? "off" : "warn");
