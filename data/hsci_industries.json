@@ -1,0 +1,127 @@
+{
+  "updated_at": "2026-12-12 07:48 HKT",
+  "as_of": "2026-12-11",
+  "source": "Hang Seng Composite Industry Indexes (Eastmoney 124.HSCI*)",
+  "industries": [
+    {
+      "code": "HSCIIT",
+      "name": "資訊科技業",
+      "rep_sym": "0700.HK",
+      "date": "2026-12-11",
+      "close": 10576.22,
+      "r2w": -2.49,
+      "r1m": -12.29,
+      "r3m": -20.66
+    },
+    {
+      "code": "HSCIFN",
+      "name": "金融業",
+      "rep_sym": "0005.HK",
+      "date": "2026-12-11",
+      "close": 5033.81,
+      "r2w": -3.37,
+      "r1m": -8.5,
+      "r3m": -12.44
+    },
+    {
+      "code": "HSCICD",
+      "name": "非必需性消費",
+      "rep_sym": "9988.HK",
+      "date": "2026-12-11",
+      "close": 1964.34,
+      "r2w": -1.58,
+      "r1m": -7.41,
+      "r3m": -13.23
+    },
+    {
+      "code": "HSCICS",
+      "name": "必需性消費",
+      "rep_sym": "9633.HK",
+      "date": "2026-12-11",
+      "close": 13938.97,
+      "r2w": 4.89,
+      "r1m": 2.7,
+      "r3m": 9.83
+    },
+    {
+      "code": "HSCICH",
+      "name": "醫療保健業",
+      "rep_sym": "2359.HK",
+      "date": "2026-12-11",
+      "close": 11636.68,
+      "r2w": 3.04,
+      "r1m": -3.34,
+      "r3m": -0.67
+    },
+    {
+      "code": "HSCIIN",
+      "name": "工業",
+      "rep_sym": "0066.HK",
+      "date": "2026-12-11",
+      "close": 1025.51,
+      "r2w": -2.19,
+      "r1m": -7.85,
+      "r3m": -20.66
+    },
+    {
+      "code": "HSCIEN",
+      "name": "能源業",
+      "rep_sym": "0857.HK",
+      "date": "",
+      "close": null,
+      "r2w": null,
+      "r1m": null,
+      "r3m": null
+    },
+    {
+      "code": "HSCIMT",
+      "name": "原材料業",
+      "rep_sym": "2899.HK",
+      "date": "",
+      "close": null,
+      "r2w": null,
+      "r1m": null,
+      "r3m": null
+    },
+    {
+      "code": "HSCIPC",
+      "name": "地產建築業",
+      "rep_sym": "0016.HK",
+      "date": "",
+      "close": null,
+      "r2w": null,
+      "r1m": null,
+      "r3m": null
+    },
+    {
+      "code": "HSCIUT",
+      "name": "公用事業",
+      "rep_sym": "0002.HK",
+      "date": "",
+      "close": null,
+      "r2w": null,
+      "r1m": null,
+      "r3m": null
+    },
+    {
+      "code": "HSCITC",
+      "name": "電訊業",
+      "rep_sym": "0941.HK",
+      "date": "",
+      "close": null,
+      "r2w": null,
+      "r1m": null,
+      "r3m": null
+    },
+    {
+      "code": "HSCICO",
+      "name": "綜合企業",
+      "rep_sym": "0001.HK",
+      "date": "",
+      "close": null,
+      "r2w": null,
+      "r1m": null,
+      "r3m": null
+    }
+  ]
+}

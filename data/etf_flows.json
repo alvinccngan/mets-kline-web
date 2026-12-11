@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-11 10:41 UTC",
+  "updated_utc": "2026-12-11 23:34 UTC",
   "unit": "USD Millions (M)",
   "sources": "TradingView Global ETF Flows (1M/3M/YTD/AUM) + State Street SPDR Official Daily Shares (1W)",
   "exact_1w_count": 13,
@@ -19,10 +19,10 @@
       "flow_ytd_m": 25310.5,
       "flow_1y_m": 28495.3,
       "flow_1m_pct_aum": 1.58,
-      "perf_w": -4.66,
-      "perf_1m": -5.94,
-      "perf_3m": -11.61,
-      "perf_ytd": 2.02,
+      "perf_w": -3.06,
+      "perf_1m": -6.8,
+      "perf_3m": -10.49,
+      "perf_ytd": 3.31,
       "trend": "🚀 加速吸金"
     },
     {
@@ -39,10 +39,10 @@
       "flow_ytd_m": 11929.0,
       "flow_1y_m": 6479.0,
       "flow_1m_pct_aum": 0.64,
-      "perf_w": -4.04,
-      "perf_1m": -5.94,
-      "perf_3m": -8.01,
-      "perf_ytd": 2.59,
+      "perf_w": -3.93,
+      "perf_1m": -6.81,
+      "perf_3m": -7.77,
+      "perf_ytd": 2.86,
       "trend": "🚀 加速吸金"
     },
     {
@@ -59,10 +59,10 @@
       "flow_ytd_m": 7301.5,
       "flow_1y_m": 6384.9,
       "flow_1m_pct_aum": 2.8,
-      "perf_w": -6.1,
-      "perf_1m": -8.58,
-      "perf_3m": -17.69,
-      "perf_ytd": 5.88,
+      "perf_w": -3.95,
+      "perf_1m": -10.19,
+      "perf_3m": -16.7,
+      "perf_ytd": 7.17,
       "trend": "🚀 加速吸金"
     },
     {
@@ -79,10 +79,10 @@
       "flow_ytd_m": 5357.8,
       "flow_1y_m": 4870.2,
       "flow_1m_pct_aum": 4.28,
-      "perf_w": 1.91,
-      "perf_1m": 0.51,
-      "perf_3m": 0.31,
-      "perf_ytd": -6.69,
+      "perf_w": 1.86,
+      "perf_1m": 1.28,
+      "perf_3m": 0.59,
+      "perf_ytd": -6.43,
       "trend": "🚀 加速吸金"
     },
     {
@@ -99,10 +99,10 @@
       "flow_ytd_m": -987.4,
       "flow_1y_m": -1108.7,
       "flow_1m_pct_aum": 9.07,
-      "perf_w": -0.84,
-      "perf_1m": -1.13,
-      "perf_3m": 7.66,
-      "perf_ytd": 15.7,
+      "perf_w": -3.64,
+      "perf_1m": -1.39,
+      "perf_3m": 6.91,
+      "perf_ytd": 14.89,
       "trend": "🔄 轉向回流"
     },
     {
@@ -139,10 +139,10 @@
       "flow_ytd_m": 1190.2,
       "flow_1y_m": 1157.7,
       "flow_1m_pct_aum": 18.76,
-      "perf_w": -0.05,
-      "perf_1m": 20.29,
-      "perf_3m": 31.99,
-      "perf_ytd": 76.0,
+      "perf_w": -5.74,
+      "perf_1m": 16.22,
+      "perf_3m": 31.47,
+      "perf_ytd": 75.31,
       "trend": "🚀 加速吸金"
     },
     {
@@ -159,10 +159,10 @@
       "flow_ytd_m": 3062.5,
       "flow_1y_m": 3593.2,
       "flow_1m_pct_aum": 0.44,
-      "perf_w": -4.71,
-      "perf_1m": -2.7,
-      "perf_3m": -5.79,
-      "perf_ytd": 4.4,
+      "perf_w": -5.02,
+      "perf_1m": -3.88,
+      "perf_3m": -5.17,
+      "perf_ytd": 5.08,
       "trend": "🚀 加速吸金"
     },
     {
@@ -179,10 +179,10 @@
       "flow_ytd_m": -1194.3,
       "flow_1y_m": -520.0,
       "flow_1m_pct_aum": 0.53,
-      "perf_w": -4.67,
-      "perf_1m": -4.84,
-      "perf_3m": 1.32,
-      "perf_ytd": -4.76,
+      "perf_w": -4.64,
+      "perf_1m": -4.85,
+      "perf_3m": 2.13,
+      "perf_ytd": -4.01,
       "trend": "🔄 轉向回流"
     },
     {
@@ -199,10 +199,10 @@
       "flow_ytd_m": 340.1,
       "flow_1y_m": 435.1,
       "flow_1m_pct_aum": 0.01,
-      "perf_w": -0.55,
-      "perf_1m": -2.01,
-      "perf_3m": -0.07,
-      "perf_ytd": 7.51,
+      "perf_w": -1.43,
+      "perf_1m": -1.91,
+      "perf_3m": 0.39,
+      "perf_ytd": 8.01,
       "trend": "🟢 持續流入"
     },
     {
@@ -219,10 +219,10 @@
       "flow_ytd_m": -1797.7,
       "flow_1y_m": -1797.7,
       "flow_1m_pct_aum": -0.27,
-      "perf_w": -1.09,
-      "perf_1m": -10.64,
-      "perf_3m": -10.62,
-      "perf_ytd": -21.67,
+      "perf_w": 0.93,
+      "perf_1m": -7.47,
+      "perf_3m": -9.0,
+      "perf_ytd": -20.25,
       "trend": "🔴 持續流出"
     },
     {
@@ -239,10 +239,10 @@
       "flow_ytd_m": -2803.7,
       "flow_1y_m": -2492.6,
       "flow_1m_pct_aum": -0.34,
-      "perf_w": 0.47,
-      "perf_1m": 2.08,
-      "perf_3m": -2.5,
-      "perf_ytd": -7.3,
+      "perf_w": 1.78,
+      "perf_1m": 2.73,
+      "perf_3m": -1.21,
+      "perf_ytd": -6.08,
       "trend": "🔴 持續流出"
     },
     {
@@ -279,10 +279,10 @@
       "flow_ytd_m": -831.1,
       "flow_1y_m": -1143.1,
       "flow_1m_pct_aum": -2.66,
-      "perf_w": 1.31,
-      "perf_1m": -10.78,
-      "perf_3m": -12.26,
-      "perf_ytd": -38.58,
+      "perf_w": 5.49,
+      "perf_1m": -6.12,
+      "perf_3m": -9.39,
+      "perf_ytd": -36.57,
       "trend": "🔴 持續流出"
     },
     {
@@ -299,10 +299,10 @@
       "flow_ytd_m": 1122.3,
       "flow_1y_m": 1481.4,
       "flow_1m_pct_aum": -0.92,
-      "perf_w": -3.34,
-      "perf_1m": -1.4,
-      "perf_3m": -0.02,
-      "perf_ytd": -0.02,
+      "perf_w": -6.76,
+      "perf_1m": -4.28,
+      "perf_3m": -2.52,
+      "perf_ytd": -2.52,
       "trend": "⚠️ 獲利撤出"
     },
     {
@@ -319,10 +319,10 @@
       "flow_ytd_m": 2056.6,
       "flow_1y_m": 2215.9,
       "flow_1m_pct_aum": -3.03,
-      "perf_w": -3.45,
-      "perf_1m": -5.26,
-      "perf_3m": -2.81,
-      "perf_ytd": 9.29,
+      "perf_w": -4.94,
+      "perf_1m": -5.69,
+      "perf_3m": -2.6,
+      "perf_ytd": 9.53,
       "trend": "⚠️ 獲利撤出"
     },
     {
@@ -339,10 +339,10 @@
       "flow_ytd_m": -2606.5,
       "flow_1y_m": -3029.5,
       "flow_1m_pct_aum": -0.51,
-      "perf_w": -2.58,
-      "perf_1m": -6.07,
-      "perf_3m": -4.82,
-      "perf_ytd": -0.29,
+      "perf_w": -4.92,
+      "perf_1m": -6.51,
+      "perf_3m": -5.45,
+      "perf_ytd": -0.95,
       "trend": "🔴 持續流出"
     },
     {
@@ -359,10 +359,10 @@
       "flow_ytd_m": 3441.2,
       "flow_1y_m": 3080.9,
       "flow_1m_pct_aum": -5.81,
-      "perf_w": -3.48,
-      "perf_1m": -2.44,
-      "perf_3m": -4.09,
-      "perf_ytd": -8.23,
+      "perf_w": -4.36,
+      "perf_1m": -4.99,
+      "perf_3m": -4.72,
+      "perf_ytd": -8.83,
       "trend": "⚠️ 獲利撤出"
     },
     {
@@ -371,7 +371,7 @@
       "group": "宏觀避險",
       "mkt": "US",
       "aum_b": 126.04,
-      "flow_1w_m": 205.0,
+      "flow_1w_m": -67.4,
       "flow_1w_src": "SPDR官方份額",
       "flow_1w_est": false,
       "flow_1m_m": -873.5,
@@ -379,10 +379,10 @@
       "flow_ytd_m": -4625.2,
       "flow_1y_m": -1311.6,
       "flow_1m_pct_aum": -0.69,
-      "perf_w": -1.58,
-      "perf_1m": -8.95,
-      "perf_3m": -16.0,
-      "perf_ytd": -15.81,
+      "perf_w": 0.1,
+      "perf_1m": -7.74,
+      "perf_3m": -15.34,
+      "perf_ytd": -15.15,
       "trend": "🔴 持續流出"
     },
     {
@@ -399,10 +399,10 @@
       "flow_ytd_m": 1773.1,
       "flow_1y_m": 1314.3,
       "flow_1m_pct_aum": -3.86,
-      "perf_w": -1.57,
-      "perf_1m": 1.51,
-      "perf_3m": -4.78,
-      "perf_ytd": 38.17,
+      "perf_w": -6.52,
+      "perf_1m": -6.46,
+      "perf_3m": -9.35,
+      "perf_ytd": 31.53,
       "trend": "⚠️ 獲利撤出"
     },
     {
@@ -419,10 +419,10 @@
       "flow_ytd_m": 15637.1,
       "flow_1y_m": 16256.8,
       "flow_1m_pct_aum": -4.16,
-      "perf_w": -9.27,
-      "perf_1m": -10.63,
-      "perf_3m": -26.47,
-      "perf_ytd": 25.17,
+      "perf_w": -4.46,
+      "perf_1m": -12.88,
+      "perf_3m": -23.61,
+      "perf_ytd": 30.04,
       "trend": "⚠️ 獲利撤出"
     },
     {
@@ -439,10 +439,10 @@
       "flow_ytd_m": 56.3,
       "flow_1y_m": -579.5,
       "flow_1m_pct_aum": -4.46,
-      "perf_w": -1.8,
-      "perf_1m": -4.39,
-      "perf_3m": 7.68,
-      "perf_ytd": 15.99,
+      "perf_w": -2.93,
+      "perf_1m": -4.23,
+      "perf_3m": 7.57,
+      "perf_ytd": 15.88,
       "trend": "⚠️ 獲利撤出"
     }
   ]
