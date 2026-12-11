@@ -85,6 +85,7 @@
     <nav class="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-[var(--card)] border border-[var(--border)] px-3 py-2 shadow-2xs text-xs">
       <div class="flex flex-wrap items-center gap-1.5">
         <button data-page="radar" class="page-nav-btn px-3.5 py-1.5 rounded-lg border font-bold transition-colors cursor-pointer">📈 個股與 ETF 雷達</button>
+        <button data-page="daily" class="page-nav-btn px-3.5 py-1.5 rounded-lg border font-bold transition-colors cursor-pointer">📅 每日關注重點</button>
         <button data-page="monitor" class="page-nav-btn px-3.5 py-1.5 rounded-lg border font-bold transition-colors cursor-pointer flex items-center gap-1.5">
           <span>🧭 市場監察</span>
           <span id="nav-mon-pill" class="hidden md:inline-block font-mono text-[10px] font-semibold px-1.5 py-0.2 rounded bg-[var(--secondary)] text-[var(--muted-foreground)]">市寬 · VIX · 恐懼貪婪 · AAII</span>
@@ -96,7 +97,7 @@
       </div>
       <div class="flex flex-wrap items-center gap-1.5">
         <a href="#strategy-guide" class="nav-radar-jump px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] font-medium">📖 策略簡介</a>
-        <a href="#daily-summary" class="nav-radar-jump px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] font-medium">📅 每日更新</a>
+        <a href="#daily-summary" class="nav-radar-jump px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] font-medium">📅 每日關注重點</a>
         <a href="#my-portfolio" class="nav-radar-jump px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] font-medium">⭐ 我的組合</a>
         <a href="#weekly-lists" class="nav-radar-jump px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] font-medium">🗓️ 週五／週一清單</a>
         <a href="#backtest-highlights" class="nav-radar-jump px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] font-medium">🏆 回測亮點</a>
@@ -408,12 +409,12 @@
     </section>
 
     <!-- ==================== PAGE 1: 📈 個股與 ETF 雷達 ==================== -->
-    <div id="view-radar" class="space-y-4">
+    <div id="view-daily" class="hidden space-y-4">
     <!-- ==================== 每日更新摘要 (Daily Summary · 全覆蓋 summary.json 2,924 隻) ==================== -->
     <section id="daily-summary" class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 sm:p-4 space-y-3 text-xs scroll-mt-3">
       <div class="ds-hide-classic flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h2 class="text-base font-bold tracking-tight">📅 每日更新摘要</h2>
+          <h2 class="text-base font-bold tracking-tight">📅 每日關注重點</h2>
           <p id="ds-meta" class="text-xs font-mono text-[var(--muted-foreground)] mt-0.5">載入中…</p>
         </div>
         <span id="ds-scope" class="text-xs font-mono px-2.5 py-1 rounded-full bg-[var(--background)] border border-[var(--border)] text-[var(--muted-foreground)]">掃描範圍 2,924 隻 · 每日數據更新自動更新</span>
@@ -523,28 +524,6 @@
     </section>
 
 
-    <!-- ==================== 我的組合（自選＋持有 · localStorage，只存喺呢個瀏覽器） ==================== -->
-    <section id="my-portfolio" class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 sm:p-4 space-y-3 text-xs scroll-mt-3">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <div>
-          <h2 class="text-base font-bold tracking-tight">⭐ 我的組合</h2>
-          <p class="text-xs text-[var(--muted-foreground)] mt-0.5">只睇自己嗰 10–20 隻：METS 狀態、現價、16W 底、熔斷價、距離 %，每隻連 K 線。</p>
-        </div>
-        <span class="text-xs font-mono px-2.5 py-1 rounded-full bg-[var(--background)] border border-[var(--border)] text-[var(--muted-foreground)]">localStorage · 只存喺呢個瀏覽器</span>
-      </div>
-      <p class="text-[11px] leading-relaxed text-[var(--muted-foreground)]">⚠️ 自選同持有紀錄只儲存喺呢個瀏覽器，唔會跨裝置同步；清瀏覽器數據會唔見。網站本身唔發電郵／推送——持有股出警號／離場會喺每日摘要頂部「你的持倉警報」顯示，記得每日返嚟睇；每日 TrendShield 電郵由 mets-engine 嗰邊發，持倉警報要加落電郵要喺嗰邊改。</p>
-      <div class="flex flex-wrap items-center gap-2">
-        <input id="mypf-search" type="text" placeholder="輸入代號／中文名／英文名，例如 00700、騰訊、AAPL" class="flex-1 min-w-[220px] px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] font-mono" autocomplete="off" />
-        <button id="mypf-add" class="px-3 py-2 rounded-lg font-bold cursor-pointer" style="background:var(--primary);color:#fff">＋ 加入自選</button>
-      </div>
-      <div id="mypf-suggest" class="flex flex-wrap gap-1.5"></div>
-      <div id="mypf-summary" class="flex flex-wrap gap-1.5"></div>
-      <div id="mypf-holdings"></div>
-      <div id="mypf-table"></div>
-      <p class="text-[11px] text-[var(--muted-foreground)]">持有：剔「持有」再填入場價／入場日，未實現盈虧用現價對入場價計。中文名取自選股器對照表（repo profiles 得 105 隻真正中文名，其餘用對照表／英文名，唔估）。</p>
-      <div class="flex justify-end pt-1"><button type="button" class="back-to-top px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] font-medium cursor-pointer text-[11px] text-[var(--muted-foreground)]">↑ 返回最頂</button></div>
-    </section>
-
     <!-- ==================== 週五提醒＋週一執行清單 ==================== -->
     <section id="weekly-lists" class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 sm:p-4 space-y-3 text-xs scroll-mt-3">
       <div class="flex flex-wrap items-center justify-between gap-2">
@@ -552,9 +531,13 @@
           <h2 class="text-base font-bold tracking-tight">🗓️ 週五提醒＋週一執行清單</h2>
           <p class="text-xs text-[var(--muted-foreground)] mt-0.5">星期五收市確認買入／離場，星期一開盤執行。全部由 summary.json 即時計出。</p>
         </div>
+        <div class="flex items-center gap-2">
         <span id="wl-phase" class="text-xs font-mono px-2.5 py-1 rounded-full bg-[var(--background)] border border-[var(--border)] text-[var(--muted-foreground)]"></span>
+        <button type="button" id="btn-weekly-lists-toggle" class="px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] text-xs font-bold hover:opacity-80 cursor-pointer" aria-expanded="false">▸ 展開週五／週一清單</button>
       </div>
-      <p class="text-[11px] leading-relaxed text-[var(--muted-foreground)]">⏰ 時間要講老實：美股星期五收市係星期六約 05:00 HKT，第一個有齊星期五數據嘅更新係星期六 06:30——「週五已確認」清單喺星期六更新嗰陣出現；「星期一執行清單」由星期一 06:30 更新出（港股 09:30 開市之前）。星期五晚唔會有，唔好等。每日 TrendShield 電郵（mets-engine 發）都有確認買入／待確認內容，可配合呢版站內清單一齊睇。</p>
+      </div>
+      <div id="weekly-lists-body" class="hidden space-y-3">
+    <p class="text-[11px] leading-relaxed text-[var(--muted-foreground)]">⏰ 時間要講老實：美股星期五收市係星期六約 05:00 HKT，第一個有齊星期五數據嘅更新係星期六 06:30——「週五已確認」清單喺星期六更新嗰陣出現；「星期一執行清單」由星期一 06:30 更新出（港股 09:30 開市之前）。星期五晚唔會有，唔好等。每日 TrendShield 電郵（mets-engine 發）都有確認買入／待確認內容，可配合呢版站內清單一齊睇。</p>
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
         <div class="rounded-lg border border-[var(--border)] bg-[var(--background)] p-3 space-y-2">
           <div class="flex items-center justify-between gap-2">
@@ -583,9 +566,34 @@
       </div>
       <p id="wl-wait-note" class="text-[11px] leading-relaxed text-[var(--muted-foreground)]"></p>
       <div class="flex justify-end pt-1"><button type="button" class="back-to-top px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] font-medium cursor-pointer text-[11px] text-[var(--muted-foreground)]">↑ 返回最頂</button></div>
+        </div>
+  </section>
+    </div>
+    <div id="view-radar" class="space-y-4">
+      
+    <!-- ==================== 我的組合（自選＋持有 · localStorage，只存喺呢個瀏覽器） ==================== -->
+    <section id="my-portfolio" class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 sm:p-4 space-y-3 text-xs scroll-mt-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="text-base font-bold tracking-tight">⭐ 我的組合</h2>
+          <p class="text-xs text-[var(--muted-foreground)] mt-0.5">只睇自己嗰 10–20 隻：METS 狀態、現價、16W 底、熔斷價、距離 %，每隻連 K 線。</p>
+        </div>
+        <span class="text-xs font-mono px-2.5 py-1 rounded-full bg-[var(--background)] border border-[var(--border)] text-[var(--muted-foreground)]">localStorage · 只存喺呢個瀏覽器</span>
+      </div>
+      <p class="text-[11px] leading-relaxed text-[var(--muted-foreground)]">⚠️ 自選同持有紀錄只儲存喺呢個瀏覽器，唔會跨裝置同步；清瀏覽器數據會唔見。網站本身唔發電郵／推送——持有股出警號／離場會喺每日摘要頂部「你的持倉警報」顯示，記得每日返嚟睇；每日 TrendShield 電郵由 mets-engine 嗰邊發，持倉警報要加落電郵要喺嗰邊改。</p>
+      <div class="flex flex-wrap items-center gap-2">
+        <input id="mypf-search" type="text" placeholder="輸入代號／中文名／英文名，例如 00700、騰訊、AAPL" class="flex-1 min-w-[220px] px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] font-mono" autocomplete="off" />
+        <button id="mypf-add" class="px-3 py-2 rounded-lg font-bold cursor-pointer" style="background:var(--primary);color:#fff">＋ 加入自選</button>
+      </div>
+      <div id="mypf-suggest" class="flex flex-wrap gap-1.5"></div>
+      <div id="mypf-summary" class="flex flex-wrap gap-1.5"></div>
+      <div id="mypf-holdings"></div>
+      <div id="mypf-table"></div>
+      <p class="text-[11px] text-[var(--muted-foreground)]">持有：剔「持有」再填入場價／入場日，未實現盈虧用現價對入場價計。中文名取自選股器對照表（repo profiles 得 105 隻真正中文名，其餘用對照表／英文名，唔估）。</p>
+      <div class="flex justify-end pt-1"><button type="button" class="back-to-top px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] font-medium cursor-pointer text-[11px] text-[var(--muted-foreground)]">↑ 返回最頂</button></div>
     </section>
 
-    <!-- Primary Market Switcher (US / HK / ETF / All) + Market-Cap Filter + Sub-Index Strip -->
+  <!-- Primary Market Switcher (US / HK / ETF / All) + Market-Cap Filter + Sub-Index Strip -->
     <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 space-y-2.5 text-xs">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div id="market-bar" class="flex flex-wrap items-center gap-1.5"></div>
@@ -1660,6 +1668,7 @@
     }
 
     async function selectStock(sym, jumpBarIdx = null) {
+     if (typeof activePage !== "undefined" && activePage !== "radar") setActivePage("radar");
       selectedSym = sym;
       renderWatchlist();
       const chart = await loadChartData(sym);
@@ -3437,17 +3446,17 @@
     const monHover = { breadth: null, adline: null, adr: null, vix: null, cnn: null, aaii: null };
 
     function setActivePage(page, updateHash = true) {
-      activePage = page === "monitor" ? "monitor" : page === "macro" ? "macro" : "radar";
+      activePage = page === "daily" ? "daily" : page === "monitor" ? "monitor" : page === "macro" ? "macro" : "radar";
       const isMon = activePage === "monitor";
-      const isMac = activePage === "macro";
+      const isMac = activePage === "macro"; const isDaily = activePage === "daily"; const vDaily = document.getElementById("view-daily");
       const vRad = document.getElementById("view-radar");
       const vMon = document.getElementById("view-monitor");
       const vMac = document.getElementById("view-macro");
       const engBox = document.getElementById("hdr-engine-box");
-      if (vRad) vRad.classList.toggle("hidden", isMon || isMac);
+      if (vRad) vRad.classList.toggle("hidden", isMon || isMac || isDaily); if (vDaily) vDaily.classList.toggle("hidden", !isDaily);
       if (vMon) vMon.classList.toggle("hidden", !isMon);
       if (vMac) vMac.classList.toggle("hidden", !isMac);
-      if (engBox) engBox.classList.toggle("hidden", isMon || isMac);
+      if (engBox) engBox.classList.toggle("hidden", isMon || isMac || isDaily);
 
       document.querySelectorAll(".page-nav-btn").forEach(btn => {
         const on = btn.dataset.page === activePage;
@@ -3458,8 +3467,8 @@
 
       if (updateHash) {
         if (isMon) history.replaceState(null, "", "#market-monitor");
-        else if (isMac) history.replaceState(null, "", "#macro-monitor");
-        else if (window.location.hash === "#market-monitor" || window.location.hash === "#macro-monitor") {
+        else if (isMac) history.replaceState(null, "", "#macro-monitor"); else if (isDaily) history.replaceState(null, "", "#daily-focus");
+        else if window.location.hash === "#daily-focus" || (window.location.hash === "#market-monitor" || window.location.hash === "#macro-monitor") {
           history.replaceState(null, "", window.location.pathname + window.location.search);
         }
       }
@@ -3482,12 +3491,14 @@
       setActivePage(b.dataset.page);
     }));
     document.querySelectorAll(".nav-radar-jump").forEach(a => a.addEventListener("click", () => {
-      if (activePage !== "radar") setActivePage("radar", false);
+         const _t = a.getAttribute("href"); if (_t === "#daily-focus" || _t === "#daily-summary" || _t === "#weekly-lists") { if (activePage !== "daily") setActivePage("daily", false); } else   if (activePage !== "radar") setActivePage("radar", false);
       // 我的組合／週五／週一清單喺「全景掃描」視圖係隱藏咗（setDsView 會加 hidden），瀏覽器預設錨點跳轉搵唔到可見目標會冇反應。
       // 先切返去「本日焦點」——呢兩個 section 喺本日／每周焦點都顯示——等預設跳轉嗰陣目標已經可見。
       const target = a.getAttribute("href");
       if ((target === "#my-portfolio" || target === "#weekly-lists") && DS_VIEW === "classic") setDsView("daily");
     }));
+    const btnWeeklyListsToggle = document.getElementById("btn-weekly-lists-toggle"); if (btnWeeklyListsToggle) { btnWeeklyListsToggle.addEventListener("click", () => { const body = document.getElementById("weekly-lists-body"); if (!body) return; const isHidden = body.classList.toggle("hidden"); btnWeeklyListsToggle.textContent = isHidden ? "▸ 展開週五／週一清單" : "▾ 收起週五／週一清單"; }); }
+    //     }));
 
     const MON_RANGE_DAYS = { "3M": 92, "6M": 184, "1Y": 366, "2Y": 732 };
     const MON_RANGE_LABELS = { "3M": "近 3 個月", "6M": "近 6 個月", "1Y": "近 1 年", "2Y": "近 2 年" };
@@ -5654,7 +5665,7 @@
           ? SUMMARY.stocks.find(s => s.symbol.toUpperCase() === urlSym.toUpperCase()).symbol
           : (SUMMARY.stocks.some(s => s.symbol === "NVDA") ? "NVDA" : SUMMARY.stocks[0].symbol);
         await selectStock(defSym);
-        const initPage = window.location.hash === "#market-monitor" ? "monitor" : window.location.hash === "#macro-monitor" ? "macro" : "radar";
+        const initPage =(window.location.hash === "#daily-focus" || window.location.hash === "#daily-summary" || window.location.hash === "#weekly-lists") ? "daily" :  window.location.hash === "#market-monitor" ? "monitor" : window.location.hash === "#macro-monitor" ? "macro" : "radar";
         setActivePage(initPage, false);
       } catch (e) {
         document.getElementById("hdr-meta").textContent = "載入失敗：請透過網頁伺服器或 GitHub Pages 開啟 (./data/summary.json)";
