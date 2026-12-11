@@ -1061,6 +1061,8 @@
             <option value="V15_HOLD">🟢 V15 主升持倉中</option>
             <option value="V15_DIST">🚨 短線派貨警號</option>
             <option value="RES_RECENT">⚡ 多指標共振 (近5日觸發)</option>
+            <option value="RES_DIP">🟡 抄底訊號 (近5日觸發)</option>
+            <option value="RES_CLEAR">💚 共振清倉 (近5日觸發)</option>
             <option value="V15_WAIT">🟡 強勢觀察待突破</option>
             <option value="V15_NEW_EXIT">📤 V15 近10日新離場</option>
             <option value="V15_BEAR">🔴 弱勢空倉避險</option>
@@ -1519,11 +1521,15 @@
       const list = scopedStocks();
       const cnt = k => list.filter(x => x.v15_cat === k).length;
       const distCnt = list.filter(x => Boolean(x.v15_dist_alert)).length;
+      const dipCnt = list.filter(x => Boolean(x.res_recent && (x.res_last_type === "RES_BUY" || x.res_last_type === "RES_BUYDIV"))).length;
+      const clearCnt = list.filter(x => Boolean(x.res_recent && x.res_last_type === "RES_SELL_CONFIRM")).length;
       const kpis = [
         { cat: "ALL",          label: "📊 當前專區總標的",   val: list.length,        sub: "全數支援近 8 年 K 線", col: "--primary" },
         { cat: "V15_NEW_BUY",  label: "🚀 V15 近10日新買點", val: cnt("V15_NEW_BUY"), sub: "右側趨勢確認進場",     col: "--success" },
         { cat: "V15_HOLD",     label: "🟢 V15 主升持倉中",   val: cnt("V15_HOLD"),    sub: "主升結構抱倉護航",     col: "--chart-1" },
         { cat: "V15_DIST",     label: "🚨 短線派貨警號",     val: distCnt,            sub: "異常放量減倉提醒",     col: "--chart-3" },
+        { cat: "RES_DIP",      label: "🟡 抄底訊號",         val: dipCnt,             sub: "超賣反轉 / 底背離",    col: "--warning" },
+        { cat: "RES_CLEAR",    label: "💚 共振清倉",         val: clearCnt,           sub: "六指標共振轉空清倉",   col: "--success" },
         { cat: "V15_WAIT",     label: "🟡 強勢觀察待突破",   val: cnt("V15_WAIT"),    sub: "多頭格局候突破",       col: "--warning" },
         { cat: "V15_NEW_EXIT", label: "📤 V15 近10日新離場", val: cnt("V15_NEW_EXIT"),sub: "趨勢轉弱 / 觸發護盾",  col: "--error" },
         { cat: "V15_BEAR",     label: "🔴 弱勢空倉避險",     val: cnt("V15_BEAR"),    sub: "弱勢結構空倉保護",     col: "--muted-foreground" },
@@ -1549,12 +1555,16 @@
       const sc = scopedStocks();
       const distCnt = sc.filter(x => Boolean(x.v15_dist_alert)).length;
       const resCnt = sc.filter(x => Boolean(x.res_recent)).length;
+      const dipCnt = sc.filter(x => Boolean(x.res_recent && (x.res_last_type === "RES_BUY" || x.res_last_type === "RES_BUYDIV"))).length;
+      const clearCnt = sc.filter(x => Boolean(x.res_recent && x.res_last_type === "RES_SELL_CONFIRM")).length;
       const cats = [
         { k: "ALL", label: "全部" },
         { k: "V15_NEW_BUY", label: "🚀新買" },
         { k: "V15_HOLD", label: "🟢持倉" },
         { k: "V15_DIST", label: `🚨破20MA${distCnt ? '(' + distCnt + ')' : ''}` },
         { k: "RES_RECENT", label: `⚡共振${resCnt ? '(' + resCnt + ')' : ''}` },
+        { k: "RES_DIP", label: `🟡抄底(${dipCnt})` },
+        { k: "RES_CLEAR", label: `💚清倉(${clearCnt})` },
         { k: "V15_WAIT", label: "🟡待破" },
         { k: "V15_NEW_EXIT", label: "📤新離" },
         { k: "V15_BEAR", label: "🔴熊市" },
@@ -1591,6 +1601,10 @@
           if (!w.v15_dist_alert) return false;
         } else if (activeCat === "RES_RECENT") {
           if (!w.res_recent) return false;
+        } else if (activeCat === "RES_DIP") {
+          if (!(w.res_recent && (w.res_last_type === "RES_BUY" || w.res_last_type === "RES_BUYDIV"))) return false;
+        } else if (activeCat === "RES_CLEAR") {
+          if (!(w.res_recent && w.res_last_type === "RES_SELL_CONFIRM")) return false;
         } else if (activeCat !== "ALL" && w.v15_cat !== activeCat) {
           return false;
         }
@@ -2420,6 +2434,8 @@
       let rows = scopedStocks().filter(r =>
         cat === "V15_DIST" ? Boolean(r.v15_dist_alert)
         : cat === "RES_RECENT" ? Boolean(r.res_recent)
+        : cat === "RES_DIP" ? Boolean(r.res_recent && (r.res_last_type === "RES_BUY" || r.res_last_type === "RES_BUYDIV"))
+        : cat === "RES_CLEAR" ? Boolean(r.res_recent && r.res_last_type === "RES_SELL_CONFIRM")
         : (cat === "ALL" || r.v15_cat === cat)
       );
       if (srt === "score") rows.sort((a, b) => (b.score_total ?? -1) - (a.score_total ?? -1) || (b.rs60 - a.rs60));
@@ -5870,7 +5886,27 @@
         for (const [val, w] of pairs) { if (Number.isFinite(val) && w > 0) { num += val * w; den += w; } }
         return den > 0 ? num / den : null;
       };
-      const hkRows = await Promise.all(HSICS_LIST.map(async ([name, code]) => {
+      let officialHsci = null;
+      try {
+        const hv = typeof SUMMARY !== "undefined" && SUMMARY?.meta?.market_date ? "?v=" + encodeURIComponent(SUMMARY.meta.market_date) : "";
+        const hRes = await fetch("./data/hsci_industries.json" + hv);
+        if (hRes.ok) {
+          const hJson = await hRes.json();
+          if (Array.isArray(hJson?.industries) && hJson.industries.some(x => Number.isFinite(x.r2w))) officialHsci = hJson;
+        }
+      } catch (_) {}
+      const hkRows = officialHsci
+        ? officialHsci.industries.map(x => ({
+            sym: x.close != null ? `${x.code} · ${Number(x.close).toFixed(0)}` : x.code,
+            name: x.name,
+            r2w: x.r2w,
+            r1m: x.r1m,
+            r3m: x.r3m,
+            clickSym: x.rep_sym || "",
+            outliers: [],
+            count: 0
+          }))
+        : await Promise.all(HSICS_LIST.map(async ([name, code]) => {
         const mems = hkStocks.filter(s => mapHsics(s) === name).sort((a, b) => (b.mcap_b || 0) - (a.mcap_b || 0));
         const top = mems.slice(0, 6);
         if (!top.length) return { sym: code, name, r2w: null, r1m: null, r3m: null, clickSym: "", outliers: [], count: 0 };
@@ -5915,7 +5951,7 @@
         el.innerHTML = headHtml + summaryHtml + rowsHtml;
       };
       renderCol("sec-mom-us", "🇺🇸 美股 13 板塊 ETF", usRows);
-      renderCol("sec-mom-hk", "🇭🇰 港股 · 恒生綜合行業分類（12 行業 · 市值加權）", hkRows);
+      renderCol("sec-mom-hk", officialHsci ? ("🇭🇰 港股 · 恒生綜合行業分類指數（官方 12 指數" + (officialHsci.as_of ? " · " + officialHsci.as_of : "") + "）") : "🇭🇰 港股 · 恒生綜合行業分類（12 行業 · 市值加權）", hkRows);
       const cmtEl = document.getElementById("sec-mom-commentary");
       if (cmtEl) {
         const analyze = (rows) => {
@@ -5942,7 +5978,7 @@
         hkDeadCat.slice(0, 1).forEach(r => {
           tips.push(`${r.name}兩週 ${fmt(r.r2w)} 但一個月仍 ${fmt(r.r1m)}，屬跌深反彈，仍需觀察能否站穩`);
         });
-        tips.push(`港股行業表現按 HSCI ${hkStocks.length} 隻成分股（每行業頭 6 大市值加權）編製，未納入 HSCI 宇宙嘅新股／題材股（如 MiniMax、智譜等）動能表未包`);
+        tips.push(officialHsci ? "港股行業表現完全採用官方 12 隻恒生綜合行業分類指數（HSCI*）計算" : `港股行業表現按 HSCI ${hkStocks.length} 隻成分股（每行業頭 6 大市值加權）編製，未納入 HSCI 宇宙嘅新股／題材股（如 MiniMax、智譜等）動能表未包`);
         cmtEl.innerHTML = `<div><span class="font-bold text-[var(--foreground)]">💬 一句判斷：</span><span class="font-medium">港股</span>—${hkSum} <span class="font-medium">美股</span>—${usSum}</div><div class="text-[var(--muted-foreground)]"><span class="font-bold text-[var(--foreground)]">⚠️ 提一提：</span>${tips.join("；")}。</div>`;
         cmtEl.classList.remove("hidden");
       }
